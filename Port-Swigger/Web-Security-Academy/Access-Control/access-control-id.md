@@ -379,7 +379,6 @@ Sebagian framework aplikasi mendukung berbagai header HTTP non-standar yang bisa
 POST / HTTP/1.1
 X-Original-URL: /admin/deleteUser
 ```
-
 ##### Lab: URL-based access control can be circumvented
 
 Situs ini punya admin panel tanpa autentikasi di `/admin`, tetapi sistem front-end dikonfigurasi untuk memblokir akses eksternal ke path itu. Namun, aplikasi back-end dibangun di atas framework yang mendukung header `X-Original-URL`.
@@ -448,13 +447,21 @@ Untuk menyelesaikan lab, login memakai kredensial `wiener:peter` dan eksploitasi
 **Screenshots:**
 
 ![Halaman login — login sebagai administrator](images/lab-0.6-method-based-access-control-bypass/01-login-administrator.png)
+
 ![My Account — administrator login](images/lab-0.6-method-based-access-control-bypass/02-account-administrator.png)
+
 ![Burp HTTP history — GET /admin & POST /admin-roles](images/lab-0.6-method-based-access-control-bypass/03-burp-proxy.png)
+
 ![Halaman login — login sebagai wiener](images/lab-0.6-method-based-access-control-bypass/04-login-wiener.png)
+
 ![My Account — wiener dengan cookie sesi](images/lab-0.6-method-based-access-control-bypass/05-account-wiener.png)
+
 ![Burp Repeater — request POST /admin-roles](images/lab-0.6-method-based-access-control-bypass/06-burp-repeater.png)
+
 ![Burp Repeater — GET /admin-roles?username=wiener&action=upgrade → 302](images/lab-0.6-method-based-access-control-bypass/07-burp-upgrade.png)
+
 ![Lab solved — wiener dipromosikan jadi admin (My Account)](images/lab-0.6-method-based-access-control-bypass/08-solved.png)
+
 ![Lab solved — admin panel bisa diakses](images/lab-0.6-method-based-access-control-bypass/09-solved-admin-panel.png)
 
 ##### Tutorial
@@ -555,34 +562,460 @@ Purpose: Video ini menunjukkan solusi lab "User ID controlled by request paramet
 
 </details>
 
-##### Lab: User ID controlled by request parameter, with unpredictable user IDs
-
 ### Horizontal privilege escalation - Continued 1
 
 Dalam sebagian aplikasi, parameter yang bisa dieksploitasi tidak punya nilai yang dapat diprediksi. Contohnya, alih-alih angka yang bertambah, aplikasi mungkin memakai globally unique identifier (GUID) untuk mengidentifikasi pengguna. Ini bisa mencegah penyerang menebak atau memprediksi identifier pengguna lain. Namun, GUID milik pengguna lain mungkin diungkap di tempat lain dalam aplikasi di mana pengguna direferensikan, seperti pesan atau ulasan pengguna.
 
 ##### Lab: User ID controlled by request parameter, with unpredictable user IDs
 
+Lab ini punya kerentanan horizontal privilege escalation di halaman akun pengguna, tetapi mengidentifikasi pengguna dengan GUID.
+
+<details>
+<summary>Lab details, screenshots & walkthrough 0.8</summary>
+
+Untuk menyelesaikan lab, temukan GUID untuk `carlos`, lalu kirim API key-nya sebagai solusi.
+
+Kamu bisa login ke akun sendiri memakai kredensial: `wiener:peter`.
+
+**Screenshots:**
+
+![Halaman login — login sebagai wiener](images/lab-0.8-user-id-unpredictable/01-login.png)
+![My Account — API key wiener (baseline)](images/lab-0.8-user-id-unpredictable/02-my-account-wiener.png)
+![Postingan blog — cari post carlos](images/lab-0.8-user-id-unpredictable/03-blog-post.png)
+![Blog — cari GUID carlos](images/lab-0.8-user-id-unpredictable/04-blog-search-carlos.png)
+![Burp HTTP history — GET /blogs?userId=<GUID carlos>](images/lab-0.8-user-id-unpredictable/05-burp-blogs.png)
+![Burp HTTP history — GET /my-account?id=<GUID wiener>](images/lab-0.8-user-id-unpredictable/06-burp-myaccount.png)
+![Burp Repeater — my-account dengan GUID wiener](images/lab-0.8-user-id-unpredictable/07-burp-repeater-wiener.png)
+![Burp Repeater — my-account dengan GUID carlos mengembalikan API key carlos](images/lab-0.8-user-id-unpredictable/08-burp-repeater-carlos.png)
+![My Account — kirim API key carlos (field Answer)](images/lab-0.8-user-id-unpredictable/09-submit-solution.png)
+![Lab solved — my-account setelah submit](images/lab-0.8-user-id-unpredictable/10-solved.png)
+
+##### Tutorial
+
+1. Login sebagai wiener
+2. Cari blog post atas nama carlos
+3. Cek dan copy GUID carlos
+4. Kirim ke repeater my-account wiener dan ubah GUID jadi carlos
+5. Berhasil dapat perbedaan API key
+6. Copy API key carlos dan submit
+7. Berhasil, lab solved
+
+##### Reference
+
+<details>
+<summary>13. Broken Access Control - Lab #8 UID controlled by parameter, with unpredictable UIDs — Rana Khalil</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=aaIfsH-fP5c
+Purpose: Di video ini, kami membahas Lab #8 pada modul Access Control Vulnerabilities dari Web Security Academy. Lab ini punya kerentanan horizontal privilege escalation di halaman akun pengguna, tetapi mengidentifikasi pengguna dengan GUID. Untuk menyelesaikan lab, kami mencari GUID untuk carlos, lalu mengirim API key-nya sebagai solusi.
+
+</details>
+
+<details>
+<summary>14. User ID controlled by request parameter, with unpredictable user IDs — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=KMM4VkXVdjw
+Purpose: Video ini menunjukkan solusi lab "User ID controlled by request parameter, with unpredictable user IDs" dari Web Security Academy (Portswigger)
+
+</details>
+
+</details>
+
 ### Horizontal privilege escalation - Continued 2
+
+Dalam beberapa kasus, aplikasi mendeteksi ketika pengguna tidak diizinkan mengakses sumber daya, dan mengembalikan redirect ke halaman login. Namun, respons yang berisi redirect itu mungkin masih menyertakan sebagian data sensitif milik pengguna yang ditarget, sehingga serangan tetap berhasil.
 
 ##### Lab: User ID controlled by request parameter with data leakage in redirect
 
+Lab ini mengandung kerentanan access control di mana informasi sensitif bocor di body respons redirect.
+
+<details>
+<summary>Lab details, screenshots & walkthrough 0.9</summary>
+
+Untuk menyelesaikan lab, dapatkan API key pengguna `carlos` dan kirim sebagai solusi.
+
+Kamu bisa login ke akun sendiri memakai kredensial: `wiener:peter`.
+
+**Screenshots:**
+
+![Halaman login — login sebagai wiener](images/lab-0.9-user-id-data-leak-redirect/01-login.png)
+
+![My Account — API key wiener (baseline)](images/lab-0.9-user-id-data-leak-redirect/02-my-account-wiener.png)
+
+![Burp HTTP history — login & my-account](images/lab-0.9-user-id-data-leak-redirect/03-burp-proxy.png)
+
+![Burp Repeater — GET /my-account?id=carlos membocorkan data di redirect](images/lab-0.9-user-id-data-leak-redirect/04-burp-idor-redirect.png)
+
+![My Account — kirim API key carlos (field Answer)](images/lab-0.9-user-id-data-leak-redirect/05-submit-solution.png)
+
+![Lab solved — my-account setelah submit](images/lab-0.9-user-id-data-leak-redirect/06-solved.png)
+
+##### Tutorial
+
+1. Login sebagai wiener
+2. Kirim request `/my-account?id=wiener` ke repeater
+3. Ubah jadi `/my-account?id=carlos`
+4. Copy API key yang bocor di body redirect dan submit
+5. Berhasil, lab solved
+
+##### Reference
+
+<details>
+<summary>15. Broken Access Control - Lab #9 UID controlled by param with data leakage in redirect | Short Version — Rana Khalil</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=aafn8BmHcIE
+Purpose: Di video ini, kami membahas Lab #9 pada modul Access Control Vulnerabilities dari Web Security Academy. Lab ini mengandung kerentanan access control di mana informasi sensitif bocor di body respons redirect. Untuk menyelesaikan lab, kami mendapatkan API key pengguna carlos dan mengirimnya sebagai solusi.
+
+</details>
+
+<details>
+<summary>16. User ID controlled by request parameter with data leakage in redirect (Video solution) — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=nrly0jHYFqM
+Purpose: Video ini menunjukkan solusi lab "User ID controlled by request parameter with data leakage in redirect" dari Web Security Academy (Portswigger)
+
+</details>
+
+</details>
+
 #### Horizontal to vertical privilege escalation
+
+Seringkali, serangan horizontal privilege escalation bisa diubah menjadi vertical privilege escalation, dengan cara mengkompromikan pengguna yang lebih berwenang. Contohnya, eskalasi horizontal mungkin memungkinkan penyerang me-reset atau menangkap password milik pengguna lain. Jika penyerang menargetkan pengguna administratif dan mengkompromikan akunnya, mereka bisa mendapat akses administratif dan melakukan vertical privilege escalation.
+
+Penyerang mungkin bisa mendapat akses ke halaman akun pengguna lain memakai teknik tampering parameter yang sudah dijelaskan untuk horizontal privilege escalation:
+
+```
+https://insecure-website.com/myaccount?id=456
+```
+Jika pengguna target adalah administrator aplikasi, maka penyerang akan mendapat akses ke halaman akun administratif. Halaman ini mungkin membocorkan password administrator atau menyediakan cara untuk menggantinya, atau menyediakan akses langsung ke fungsi berwenang.
 
 ##### Lab: User ID controlled by request parameter with password disclosure
 
+Lab ini punya halaman akun pengguna yang berisi password pengguna saat ini, terisi otomatis di input yang tersamarkan.
+
+<details>
+<summary>Lab details, screenshots & walkthrough 0.10</summary>
+
+Untuk menyelesaikan lab, ambil password administrator, lalu gunakan untuk menghapus pengguna `carlos`.
+
+Kamu bisa login ke akun sendiri memakai kredensial: `wiener:peter`.
+
+**Screenshots:**
+
+![Halaman login — login sebagai wiener](images/lab-0.10-user-id-password-disclosure/01-login.png)
+
+![My Account — wiener dengan field password](images/lab-0.10-user-id-password-disclosure/02-my-account-wiener.png)
+
+![View source — form change-email my-account](images/lab-0.10-user-id-password-disclosure/03-view-source.png)
+
+![My Account — administrator (view source, password bocor)](images/lab-0.10-user-id-password-disclosure/04-account-administrator.png)
+
+![My Account — /my-account?id=administrator](images/lab-0.10-user-id-password-disclosure/05-my-account-administrator.png)
+
+![Halaman login — login sebagai administrator](images/lab-0.10-user-id-password-disclosure/06-login-administrator.png)
+
+![My Account — administrator (update password)](images/lab-0.10-user-id-password-disclosure/07-account-administrator-2.png)
+
+![Admin panel — Users wiener & carlos](images/lab-0.10-user-id-password-disclosure/08-admin-panel.png)
+
+![Lab solved — password disclosure](images/lab-0.10-user-id-password-disclosure/09-solved.png)
+
+##### Tutorial
+
+1. Login sebagai wiener
+2. Lihat form password dan fokus inspect
+3. Dapat password hardcoded dari pengguna `wiener:peter`
+4. Coba ubah my-account jadi `administrator`
+5. Berhasil, coba inspect form password
+6. Kumpulkan password administrator
+7. Coba login
+8. Buka admin panel
+9. Hapus pengguna carlos
+10. Berhasil, lab solved
+
+##### Reference
+
+<details>
+<summary>17. Broken Access Control - Lab #10 User ID controlled by param with password disclosure | Short Version — Rana Khalil</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=tcPkT82pa6k
+Purpose: Di video ini, kami membahas Lab #10 pada modul Access Control Vulnerabilities dari Web Security Academy. Lab ini punya halaman akun pengguna yang berisi password pengguna saat ini, terisi otomatis di input yang tersamarkan. Untuk menyelesaikan lab, kami mengambil password administrator, lalu menggunakannya untuk menghapus carlos.
+
+</details>
+
+<details>
+<summary>18. User ID controlled by request parameter with password disclosure (Video solution) — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=erLHrDmf2gE
+Purpose: Video ini menunjukkan solusi lab "User ID controlled by request parameter with password disclosure" dari Web Security Academy (Portswigger)
+
+</details>
+
+</details>
+
 ### Insecure direct object references
+
+Insecure direct object references (IDOR) adalah subkategori kerentanan access control. IDOR terjadi jika aplikasi memakai input dari pengguna untuk mengakses objek secara langsung dan penyerang bisa memodifikasi input untuk mendapat akses tidak sah. Ini hanya satu contoh dari banyak kesalahan implementasi yang bisa jadi sarana melewati access control.
+
+### Apa itu insecure direct object references (IDOR)?
+
+Insecure direct object adalah tipe kerentanan access control yang muncul ketika aplikasi memakai input dari pengguna untuk mengakses objek secara langsung. Istilah IDOR dipopulerkan oleh kemunculannya di OWASP 2007 Top Ten.
+
+### Contoh IDOR
+
+Ada banyak contoh kerentanan access control di mana nilai parameter yang dikontrol pengguna dipakai untuk mengakses sumber daya atau fungsi secara langsung.
+
+#### Kerentanan IDOR dengan referensi langsung ke objek basis data
+
+Bayangkan sebuah situs memakai URL berikut untuk mengakses halaman akun pelanggan, dengan mengambil informasi dari basis data back-end:
+
+```
+https://insecure-website.com/customer_account?customer_number=132355
+```
+Di sini, nomor pelanggan dipakai langsung sebagai indeks record dalam query yang dijalankan di basis data back-end. Jika tidak ada kontrol lain yang diterapkan, penyerang bisa melihat record pelanggan lain. Ini adalah contoh kerentanan IDOR yang mengarah ke horizontal privilege escalation.
+
+Penyerang mungkin bisa melakukan horizontal dan vertical privilege escalation dengan mengubah pengguna ke yang punya hak lebih, sambil melewati access control. Kemungkinan lain termasuk mengeksploitasi kebocoran password atau memodifikasi parameter setelah penyerang mendarat di halaman akun pengguna, misalnya.
+
+#### Kerentanan IDOR dengan referensi langsung ke file statis
+
+Kerentanan IDOR sering muncul ketika sumber daya sensitif berada di file statis di sisi filesystem server. Contohnya, sebuah situs mungkin menyimpan transkrip pesan chat ke disk memakai nama file yang bertambah, dan mengizinkan pengguna mengambilnya dengan mengunjungi URL seperti berikut:
+
+```
+https://insecure-website.com/static/12144.txt
+```
+Dalam situasi ini, penyerang bisa cukup memodifikasi nama file untuk mengambil transkrip yang dibuat pengguna lain dan berpotensi mendapat kredensial pengguna serta data sensitif lainnya.
 
 ##### Lab: Insecure direct object references
 
+Lab ini menyimpan log chat pengguna langsung di filesystem server, dan mengambilnya memakai URL statis.
+
+<details>
+<summary>Lab details, screenshots & walkthrough 0.11</summary>
+
+Selesaikan lab dengan menemukan password pengguna `carlos`, lalu login ke akunnya.
+
+**Screenshots:**
+
+![Live chat — mulai percakapan dengan Hal Pline](images/lab-0.11-insecure-direct-object-references/01-live-chat.png)
+
+![Burp HTTP history — GET /download-transcript/2.txt](images/lab-0.11-insecure-direct-object-references/02-burp-history.png)
+
+![Transkrip 2.txt — log chat sendiri](images/lab-0.11-insecure-direct-object-references/03-transcript-2.png)
+
+![Enumerasi /download-transcript/4.txt — 400 "No transcript"](images/lab-0.11-insecure-direct-object-references/04-transcript-4-no-transcript.png)
+
+![Transkrip 1.txt — password carlos bocor](images/lab-0.11-insecure-direct-object-references/05-transcript-1-password.png)
+
+![Halaman login — login sebagai carlos](images/lab-0.11-insecure-direct-object-references/06-login-carlos.png)
+
+![Lab solved — login sebagai carlos](images/lab-0.11-insecure-direct-object-references/07-solved.png)
+
+##### Tutorial
+
+1. Buka live chat dan kirim pesan ke Hal Pline
+2. Cek Burp HTTP history, perhatikan request unduh transkrip `GET /download-transcript/2.txt`
+3. Periksa `2.txt` — itu log chat sendiri (referensi langsung ke file statis)
+4. Enumerasi nama file (IDOR) — coba `/download-transcript/4.txt`, server mengembalikan `400 "No transcript"`
+5. Coba `/download-transcript/1.txt` — transkrip membocorkan password carlos `n3ifhaceflodiuodvsco`
+6. Logout, lalu login sebagai `carlos` memakai password yang bocor
+7. Berhasil, lab solved
+
+##### Reference
+
+<details>
+<summary>19. Broken Access Control - Lab #10 User ID controlled by param with password disclosure | Short Version — Rana Khalil</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=tcPkT82pa6k
+Purpose: Di video ini, kami membahas Lab #10 pada modul Access Control Vulnerabilities dari Web Security Academy. Lab ini punya halaman akun pengguna yang berisi password pengguna saat ini, terisi otomatis di input yang tersamarkan. Untuk menyelesaikan lab, kami mengambil password administrator, lalu menggunakannya untuk menghapus carlos.
+
+</details>
+
+<details>
+<summary>20. User ID controlled by request parameter with password disclosure (Video solution) — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=erLHrDmf2gE
+Purpose: Video ini menunjukkan solusi lab "User ID controlled by request parameter with password disclosure" dari Web Security Academy (Portswigger)
+
+</details>
+
+<details>
+<summary>21. User ID controlled by request parameter with password disclosure (Video solution) — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=erLHrDmf2gE
+Purpose: Video ini menunjukkan solusi lab "User ID controlled by request parameter with password disclosure" dari Web Security Academy (Portswigger)
+
+</details>
+
+</details>
+
 ### Access control vulnerabilities in multi-step processes
+
+Banyak situs mengimplementasikan fungsi penting dalam serangkaian langkah. Ini umum ketika:
+
+- Berbagai input atau opsi perlu ditangkap.
+- Pengguna perlu meninjau dan mengonfirmasi detail sebelum aksi dilakukan.
+
+Contohnya, fungsi administratif untuk memperbarui detail pengguna mungkin melibatkan langkah-langkah berikut:
+
+1. Muat form yang berisi detail untuk pengguna tertentu.
+2. Kirim perubahan.
+3. Tinjau perubahan dan konfirmasi.
+
+Kadang, sebuah situs menerapkan access control yang ketat atas sebagian langkah, tetapi mengabaikan langkah lain. Bayangkan situs di mana access control diterapkan dengan benar di langkah pertama dan kedua, tetapi tidak di langkah ketiga. Situs mengasumsikan pengguna hanya akan mencapai langkah 3 jika mereka sudah menyelesaikan langkah-langkah pertama yang dikontrol dengan benar. Penyerang bisa mendapat akses tidak sah ke fungsi itu dengan melewati dua langkah pertama dan langsung mengirim request untuk langkah ketiga dengan parameter yang dibutuhkan.
 
 ##### Lab: Multi-step process with no access control on one step
 
+Lab ini punya admin panel dengan proses multi-step yang cacat untuk mengubah role pengguna. Kamu bisa berkenalan dengan admin panel dengan login memakai kredensial `administrator:admin`.
+
+<details>
+<summary>Lab details, screenshots & walkthrough 0.12</summary>
+
+Untuk menyelesaikan lab, login memakai kredensial `wiener:peter` dan eksploitasi access control yang cacat untuk mempromosikan diri jadi administrator.
+
+**Screenshots:**
+
+![Halaman login — login sebagai administrator](images/lab-0.12-multi-step-no-access-control/01-login-administrator.png)
+
+![My Account — administrator login](images/lab-0.12-multi-step-no-access-control/02-my-account-administrator.png)
+
+![Admin panel — daftar Users (carlos, Upgrade user)](images/lab-0.12-multi-step-no-access-control/03-admin-panel-users.png)
+
+![Admin panel — langkah konfirmasi "Are you sure? Yes"](images/lab-0.12-multi-step-no-access-control/04-confirm-upgrade.png)
+
+![Burp HTTP history — POST /admin-roles (action=upgrade&confirmed=true&username=carlos)](images/lab-0.12-multi-step-no-access-control/05-burp-admin-roles-request.png)
+
+![Halaman login — login sebagai wiener](images/lab-0.12-multi-step-no-access-control/06-login-wiener.png)
+
+![My Account — wiener login](images/lab-0.12-multi-step-no-access-control/07-my-account-wiener.png)
+
+![Repeater — replay POST /admin-roles dengan username=wiener](images/lab-0.12-multi-step-no-access-control/08-repeater-upgrade-wiener.png)
+
+![Lab solved — wiener dipromosikan jadi administrator](images/lab-0.12-multi-step-no-access-control/09-solved.png)
+
+##### Tutorial
+
+1. Login sebagai `administrator:admin` untuk menjelajahi admin panel
+2. Buka My Account untuk memastikan sesi administrator
+3. Buka Admin panel — lihat daftar pengguna dengan tombol `Upgrade user`
+4. Klik `Upgrade user` — aplikasi menampilkan langkah konfirmasi ("Are you sure? Yes")
+5. Di Burp HTTP history, periksa request: proses upgrade dua langkah, request akhir `POST /admin-roles` dengan body `action=upgrade&confirmed=true&username=carlos`
+6. Logout, lalu login sebagai `wiener:peter`
+7. Buka My Account untuk memastikan sesi wiener
+8. Kirim langkah terakhir langsung (lewati langkah pertama): `POST /admin-roles` dengan `action=upgrade&confirmed=true&username=wiener` — access control tidak ada di langkah ini
+9. Refresh — wiener sekarang administrator, lab solved
+
+##### Reference
+
+<details>
+<summary>22. Broken Access Control - Lab#12 Multi-step process with no access control on one step | Short Version — Rana Khalil</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=XhNzjdT0Azk
+Purpose: Di video ini, kami membahas Lab #12 pada modul Access Control Vulnerabilities dari Web Security Academy. Lab ini punya admin panel dengan proses multi-step yang cacat untuk mengubah role pengguna. Kamu bisa berkenalan dengan admin panel dengan login memakai kredensial administrator:admin. Untuk menyelesaikan lab, kami login memakai kredensial wiener:peter dan mengeksploitasi access control yang cacat untuk mempromosikan diri jadi administrator.
+
+</details>
+
+<details>
+<summary>23. Multi step process with no access control on one step (Video solution) — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=PQUqFrsbmRA
+Purpose: Video ini menunjukkan solusi lab "Multi step process with no access control on one step" dari Web Security Academy (Portswigger)
+
+</details>
+
+</details>
+
 ### Referer-based access control
+
+Sebagian situs memakai header `Referer` yang dikirim dalam request HTTP sebagai dasar access control. Header `Referer` bisa ditambahkan ke request oleh browser untuk menunjukkan halaman mana yang memulai request.
+
+Contohnya, sebuah aplikasi menegakkan access control dengan ketat atas halaman administratif utama di `/admin`, tetapi untuk sub-halaman seperti `/admin/deleteUser` hanya memeriksa header `Referer`. Jika header `Referer` berisi URL `/admin` utama, maka request diizinkan.
+
+Dalam kasus ini, header `Referer` bisa dikontrol sepenuhnya oleh penyerang. Artinya, mereka bisa memalsukan request langsung ke sub-halaman sensitif dengan menyertakan header `Referer` yang dibutuhkan, dan mendapat akses tidak sah.
 
 ##### Lab: Referer-based access control
 
+Lab ini mengontrol akses ke fungsi administratif tertentu berdasarkan header Referer. Kamu bisa berkenalan dengan admin panel dengan login memakai kredensial `administrator:admin`.
+
+<details>
+<summary>Lab details, screenshots & walkthrough 0.13</summary>
+
+Untuk menyelesaikan lab, login memakai kredensial `wiener:peter` dan eksploitasi access control yang cacat untuk mempromosikan diri jadi administrator.
+
+**Screenshots:**
+
+![Halaman login — login sebagai administrator](images/lab-0.13-referer-based-access-control/01-login-administrator.png)
+
+![My Account — administrator login](images/lab-0.13-referer-based-access-control/02-my-account-administrator.png)
+
+![Admin panel — daftar Users (carlos)](images/lab-0.13-referer-based-access-control/03-admin-panel-users.png)
+
+![Burp HTTP history — GET /admin-roles?username=carlos&action=upgrade (berbasis Referer)](images/lab-0.13-referer-based-access-control/04-burp-referer-request.png)
+
+![Halaman login — login sebagai wiener](images/lab-0.13-referer-based-access-control/05-login-wiener.png)
+
+![My Account — wiener login](images/lab-0.13-referer-based-access-control/06-my-account-wiener.png)
+
+![Burp HTTP history — my-account?id=wiener dengan header Referer](images/lab-0.13-referer-based-access-control/07-burp-wiener-referer.png)
+
+![Repeater — GET /admin-roles?username=wiener&action=upgrade dengan Referer /admin](images/lab-0.13-referer-based-access-control/08-repeater-upgrade-wiener.png)
+
+![Lab solved — wiener dipromosikan jadi administrator](images/lab-0.13-referer-based-access-control/09-solved.png)
+
+##### Tutorial
+
+1. Login sebagai `administrator:admin` untuk menjelajahi admin panel
+2. Buka My Account untuk memastikan sesi administrator
+3. Buka Admin panel — lihat daftar pengguna dengan tombol `Upgrade user`
+4. Di Burp HTTP history, periksa request upgrade: `GET /admin-roles?username=carlos&action=upgrade` — akses ditegakkan lewat header `Referer`
+5. Logout, lalu login sebagai `wiener:peter`
+6. Buka My Account untuk memastikan sesi wiener
+7. Perhatikan header `Referer` bisa dikontrol pengguna (penyerang bisa menyetelnya)
+8. Kirim ulang request dengan `Referer` palsu `.../admin`: `GET /admin-roles?username=wiener&action=upgrade` — access control yang cacat hanya memeriksa Referer
+9. Refresh — wiener sekarang administrator, lab solved
+
+##### Reference
+
+<details>
+<summary>24. Broken Access Control - Lab # 13 Referer-based access control  | Short Version — Rana Khalil</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=DjZ_WHlYOq0
+Purpose: Di video ini, kami membahas Lab #13 pada modul Access Control Vulnerabilities dari Web Security Academy. Lab ini mengontrol akses ke fungsi administratif tertentu berdasarkan header Referer. Kamu bisa berkenalan dengan admin panel dengan login memakai kredensial administrator:admin. Untuk menyelesaikan lab, kami login memakai kredensial wiener:peter dan mengeksploitasi access control yang cacat untuk mempromosikan diri jadi administrator.
+
+</details>
+
+</details>
+
 ### Location-based access control
 
+Sebagian situs menegakkan access control berdasarkan lokasi geografis pengguna. Ini bisa berlaku, misalnya, untuk aplikasi perbankan atau layanan media di mana legislasi negara atau pembatasan bisnis berlaku. Access control ini sering bisa dilewati dengan memakai web proxy, VPN, atau manipulasi mekanisme geolokasi sisi klien.
+
 ## Cara mencegah kerentanan access control
+
+Kerentanan access control bisa dicegah dengan mengambil pendekatan defense-in-depth dan menerapkan prinsip-prinsip berikut:
+
+- Jangan pernah hanya mengandalkan obfuscation untuk access control.
+- Kecuali suatu sumber daya memang dimaksudkan agar dapat diakses publik, tolak akses secara default.
+- Jika memungkinkan, pakai satu mekanisme tingkat aplikasi untuk menegakkan access control.
+- Di level kode, wajibkan developer untuk mendeklarasikan akses yang diizinkan bagi setiap sumber daya, dan tolak akses secara default.
+- Audit dan uji access control secara menyeluruh untuk memastikan bekerja sesuai desain.
+
+## Selamat! Anda telah menyelesaikan Access Control.
+
+**Access Control**
+
+Learning path ini memperkenalkan kerentanan access control, salah satu masalah keamanan web yang paling umum dan kritis. Anda telah mempelajari cara mengidentifikasi dan mengeksploitasi broken access control, termasuk vertical dan horizontal privilege escalation, IDOR, serta kelemahan multi-step dan berbasis Referer, beserta teknik-teknik penting untuk mengamankan aplikasi dari serangan tersebut.
+
+[PortSwigger – Access Control Learning Path](https://portswigger.net/web-security/access-control)
+
+**Status:** Selesai ✓
