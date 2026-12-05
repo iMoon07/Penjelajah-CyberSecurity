@@ -48,7 +48,7 @@
 | 14 | **$31,337** | 31k SSRF in Google Cloud Monitoring led to metadata exposure | David Nechuta | 2020-11-12 | blog | [open](https://nechudav.blogspot.com/2020/11/31k-ssrf-in-google-cloud-monitoring.html) |
 | 15 | **$31,337** | 31337 Google Cloud blind SSRF and HANDS-ON labs | Bug Bounty Reports Explained | 2021-04-06 | video | [open](https://www.youtube.com/watch?v=ashSoc59z1Y) |
 | 16 | **$31,337** | Explaining the exploit to 31337 Google Cloud blind SSRF | Bug Bounty Reports Explained | 2021-04-09 | video | [open](https://www.youtube.com/watch?v=q0YgfwOndOw) |
-| 17 | **$30,000** | The mass CSRFing of *.google.com products | Missoum Said | 2020-10-08 | blog | [open](http://www.missoumsai.com/google-csrfs.html) |
+| 17 | **$30,000** | The mass CSRFing of *.google.com products | Missoum Said | 2020-10-08 | blog | [open](http://web.archive.org/web/20220830201034/http://missoumsai.com/google-csrfs.html) |
 | 18 | **$25,401.10** | 4 Weird Google VRP Bugs in 40 Minutes: Hacktivity 2021 | David Schutz | 2021-10-08 | video | [open](https://www.youtube.com/watch?v=nP_y-Z-FXr0) |
 | 19 | **$22,500** | XSS in Google IDX Workstation | sudi | 2025-07-02 | blog | [open](https://sudistark.github.io/2025/07/02/idx.html) |
 | 20 | **$20,000** | Few bugs in the google cloud shell | Obmi | 2022-12-26 | blog | [open](https://obmiblog.blogspot.com/2022/12/gcp-2022-few-bugs-in-google-cloud-shell.html) |
@@ -89,17 +89,17 @@
 | 2023-06-09 | $6,000 | XSS in GMAIL Dynamic Email (AMP for Email) | asdqw3 | blog | [open](https://asdqw3.medium.com/xss-in-gmail-dynamic-email-amp-for-email-3872d6052a0d) |
 | 2023-03-13 | $5,000 | The Time I Hacked Googles Manual Actions Database | Tom Anthony | blog | [open](https://www.tomanthony.co.uk/blog/googles-manual-actions-hack/) |
 | 2023-03-11 | $1,837 | CCAI XSS | NDevTK | blog | [open](https://ndevtk.github.io/writeups/2023/03/11/ccai/) |
-| 2023-01-15 | $3,133.70 | XSS using postMessage in Google Cloud Theia notebooks | Sreeram KL | blog | [open](https://blog.geekycat.in/xss-using-postmessage-in-google-cloud-theia-notebooks/) |
+| 2023-01-15 | $3,133.70 | XSS using postMessage in Google Cloud Theia notebooks | Sreeram KL | blog | [open](http://web.archive.org/web/20231022091605/https://blog.geekycat.in/xss-using-postmessage-in-google-cloud-theia-notebooks/) |
 | 2023-01-13 | $3,133.70 | Bypassing authorization in Google Cloud Workstations | Sivanesh Ashok | blog | [open](https://blog.stazot.com/ssh-key-injection-google-cloud/) |
 | 2023-01-12 | $6,000 | SSH key injection in Google Cloud Compute Engine | Sivanesh Ashok | blog | [open](https://blog.stazot.com/auth-bypass-in-google-cloud-workstations/) |
-| 2023-01-12 | $3,133.70 | Client-Side SSRF to Google Cloud Project Takeover | Sreeram KL | blog | [open](https://blog.geekycat.in/client-side-ssrf-to-google-cloud-project-takeover/) |
+| 2023-01-12 | $3,133.70 | Client-Side SSRF to Google Cloud Project Takeover | Sreeram KL | blog | [open](http://web.archive.org/web/20231006115611/https://blog.geekycat.in/client-side-ssrf-to-google-cloud-project-takeover/) |
 | 2023-01-06 | $2,337 | Identity-Aware Proxy Misconfiguration: Google Cloud Vulnerability | Borna Nematzadeh | blog | [open](https://medium.com/@LogicalHunter/identity-aware-proxy-misconfiguration-google-cloud-vulnerability-813d2a07a4ed) |
 | 2022-12-26 | $107,500 | Turning Google smart speakers into wiretaps for 100k | Matt Kunze | blog | [open](https://downrightnifty.me/blog/2022/12/26/hacking-google-home.html) |
 | 2022-12-26 | $20,000 | Few bugs in the google cloud shell | Obmi | blog | [open](https://obmiblog.blogspot.com/2022/12/gcp-2022-few-bugs-in-google-cloud-shell.html) |
 | 2022-11-10 | $70,000 | Accidental 70k Google Pixel Lock Screen Bypass | David Schutz | blog | [open](https://bugs.xdavidhu.me/google/2022/11/10/accidental-70k-google-pixel-lock-screen-bypass/) |
 | 2022-09-06 | $3,133.70 | IDOR leads to removing members from any Google Chat Space | Vivek M | blog | [open](https://web.archive.org/web/20220906173240/https://hopesamples.blogspot.com/2022/09/idor-leads-to-removing-members-from-any.html) |
 | 2022-07-26 | $8,133.70 | Google Play and DevSite XSS | NDevTK | blog | [open](https://ndevtk.github.io/writeups/2022/07/26/google-xss/) |
-| 2022-04-23 | $1,337 | Launching a Supply Chain Counterattack Against Google and OpenSSF | Alan Cao | blog | [open](https://codemuch.tech/2022/04/23/supply-chain-counterattack/) |
+| 2022-04-23 | $1,337 | Launching a Supply Chain Counterattack Against Google and OpenSSF | Alan Cao | blog | [open](http://web.archive.org/web/20240920212628/https://codemuch.tech/2022/04/23/supply-chain-counterattack/) |
 | 2022-02-06 | $2,674 | Auth Bypass in Google Assistant | David Schutz | blog | [open](https://feed.bugs.xdavidhu.me/bugs/0012) |
 | 2022-02-06 | $1,337 | Auth Bypass in com.google.android.googlequicksearchbox | David Schutz | blog | [open](https://feed.bugs.xdavidhu.me/bugs/0013) |
 | 2021-12-30 | $5,000 | Email storage leaking ticket-attachment | NDevTK | blog | [open](https://ndevtk.github.io/writeups/2021/12/30/ticket-attachments/) |
@@ -108,7 +108,7 @@
 | 2021-12-05 | $6,267.40 | SSRF vulnerability in AppSheet | David Nechuta | blog | [open](https://nechudav.blogspot.com/2021/12/ssrf-vulnerability-in-appsheet-google.html) |
 | 2021-10-24 | $7,500 | A 7500 Google sites IDOR | r0ckin | blog | [open](https://r0ckinxj3.wordpress.com/2021/10/24/a-7500-google-sites-idor/) |
 | 2021-10-08 | $25,401.10 | 4 Weird Google VRP Bugs in 40 Minutes: Hacktivity 2021 | David Schutz | video | [open](https://www.youtube.com/watch?v=nP_y-Z-FXr0) |
-| 2021-09-10 | $1,337 | Bypassing GCP Org Policy with Custom Metadata | Kat Traxler | blog | [open](https://kattraxler.github.io/gcp/hacking/2021/09/10/gcp-org-policy-bypass-ai-notebooks.html) |
+| 2021-09-10 | $1,337 | Bypassing GCP Org Policy with Custom Metadata | Kat Traxler | blog | [open](http://web.archive.org/web/20230622135157/https://kattraxler.github.io/gcp/hacking/2021/09/10/gcp-org-policy-bypass-ai-notebooks.html) |
 | 2021-09-06 | $4,133.70 | 2 CSRF 1 IDOR on Google Marketing Platform | Apapedulimu | blog | [open](https://apapedulimu.click/story-of-idor-on-google-product/) |
 | 2021-06-13 | $3,133.70 | Privilege escalation on dialogflow.cloud.google.com | lalka | blog | [open](https://medium.com/@lalka_test/google-vrp-privilege-escalation-on-https-dialogflow-cloud-google-com-599af6c4516d) |
 | 2021-06-09 | $500 | Author spoofing in Google Colaboratory | Zohar Shacha | blog | [open](https://www.ehpus.com/post/author-spoofing-in-google-colaboratory) |
@@ -126,7 +126,7 @@
 | 2021-01-08 | $3,133.70 | Blind XSS in Google Analytics Admin Panel | Ashish Dhone | blog | [open](https://ashketchum.medium.com/blind-xss-in-google-analytics-admin-panel-3133-70-2185d1cce82a) |
 | 2020-11-12 | $31,337 | 31k SSRF in Google Cloud Monitoring led to metadata exposure | David Nechuta | blog | [open](https://nechudav.blogspot.com/2020/11/31k-ssrf-in-google-cloud-monitoring.html) |
 | 2020-10-27 | $6,337 | The YouTube bug that allowed unlisted uploads to any channel | Ryan Kovatch | blog | [open](https://infosecwriteups.com/the-youtube-bug-that-allowed-uploads-to-any-channel-3b41c7b7902a) |
-| 2020-10-08 | $30,000 | The mass CSRFing of *.google.com products | Missoum Said | blog | [open](http://www.missoumsai.com/google-csrfs.html) |
+| 2020-10-08 | $30,000 | The mass CSRFing of *.google.com products | Missoum Said | blog | [open](http://web.archive.org/web/20220830201034/http://missoumsai.com/google-csrfs.html) |
 | 2020-10-01 | $5,000 | Google bug bounty: XSS to Cloud Shell instance takeover (RCE as root) | Omar Espino | blog | [open](https://omespino.com/write-up-google-bug-bounty-xss-to-cloud-shell-instance-takeover-rce-as-root-5000-usd/) |
 | 2020-09-20 | $500 | How I earned 500 from Google: Flaw in Authentication | Hemant Patidar | blog | [open](https://infosecwriteups.com/how-i-earned-500-from-google-flaw-in-authentication-a40018c05616/) |
 | 2020-09-10 | $15,000 | Universal XSS in Android WebView (CVE-2020-6506) | Alesandro Ortiz | blog | [open](https://alesandroortiz.com/articles/uxss-android-webview-cve-2020-6506/) |
@@ -141,7 +141,7 @@
 | 2020-06-06 | $500 | How i earned 500 from google by change one character | Oday Alhalbe | blog | [open](https://medium.com/@odayalhalbe1/how-i-earned-500-from-google-by-change-one-character-8350d2b618e5) |
 | 2020-05-21 | $31,337 | RCE in Google Cloud Deployment Manager | Ezequiel Pereira | blog | [open](https://www.ezequiel.tech/2020/05/rce-in-cloud-dm.html) |
 | 2020-05-08 | $4,133.70 | Bypass XSS filter using HTML Escape | Syahri Ramadan | blog | [open](https://medium.com/@adonkidz7/bypass-xss-filter-using-html-escape-f2e06bebc8c3) |
-| 2020-05-07 | $3,133.70 | DOM-Based XSS at accounts.google.com by Google Voice Extension | Missoum Said | blog | [open](http://www.missoumsai.com/google-accounts-xss.html) |
+| 2020-05-07 | $3,133.70 | DOM-Based XSS at accounts.google.com by Google Voice Extension | Missoum Said | blog | [open](http://web.archive.org/web/20220823110618/http://www.missoumsai.com/google-accounts-xss.html) |
 | 2020-04-30 | $6,267.40 | Researching Polymorphic Images for XSS on Google Scholar | Lorenzo Stella | blog | [open](https://blog.doyensec.com/2020/04/30/polymorphic-images-for-xss.html) |
 | 2020-03-27 | $3,133.70 | 3133.7 Google Bug Bounty Writeup: XSS Vulnerability | Pethuraj M | blog | [open](https://pethuraj.com/blog/google-bug-bounty-writeup/) |
 | 2020-03-11 | $100,000 | 100k Hacking Prize: Security Bugs in Google Cloud Platform | LiveOverflow | video | [open](https://www.youtube.com/watch?v=J2icGMocQds) |
@@ -171,12 +171,12 @@
 | 2018-02-14 | $7,500 | 7.5k Google services mix-up | Ezequiel Pereira | blog | [open](https://www.ezequiel.tech/p/75k-google-services-mix-up.html) |
 | 2017-10-30 | $15,600 | How I hacked Googles bug tracking system itself for 15600 in bounties | Alex Birsan | blog | [open](https://medium.com/@alex.birsan/messing-with-the-google-buganizer-system-for-15-600-in-bounties-58f86cc9f9a5) |
 | 2017-03-09 | $5,000 | How I found a 5000 Google Maps XSS (by fiddling with Protobuf) | Marin Moulinier | blog | [open](https://medium.com/@marin_m/how-i-found-a-5-000-google-maps-xss-by-fiddling-with-protobuf-963ee0d9caff) |
-| 2017-02-26 | $3,133.70 | Exploiting Clickjacking Vulnerability To Steal User Cookies | Jasminder Pal Singh | blog | [open](https://jasminderpalsingh.info/exploiting-google-clickjacking-vulnerability-to-steal-user-cookies/) |
+| 2017-02-26 | $3,133.70 | Exploiting Clickjacking Vulnerability To Steal User Cookies | Jasminder Pal Singh | blog | [open](http://web.archive.org/web/20210426141611/https://jasminderpalsingh.info/exploiting-google-clickjacking-vulnerability-to-steal-user-cookies/) |
 | 2016-10-09 | $6,000 | How I got 6000$ from Google (Google Cloudshell RCE) | Pranav Venkat | blog | [open](https://medium.com/@pranavvenkats/how-i-got-6000-from-google-a4670aa4158d) |
 | 2016-08-26 | $500 | getClass | Ezequiel Pereira | blog | [open](https://www.ezequiel.tech/p/500-getclass.html) |
-| 2015-06-26 | $3,133.70 | Youtube Editor XSS Vulnerability | Jasminder Pal Singh | blog | [open](https://jasminderpalsingh.info/youtube-editor-stored-dom-based-and-self-executed-xss-vulnerability/) |
-| 2014-10-31 | $5,000 | The 5000$ Google XSS | Patrik Fehrenbach | blog | [open](https://blog.it-securityguard.com/bugbounty-the-5000-google-xss/) |
-| 2014-10-26 | $1,337 | Youtube XSS Vulnerability (Stored to Self Executed) | Jasminder Pal Singh | blog | [open](https://jasminderpalsingh.info/youtube-xss-vulnerability-stored-self-executed/) |
+| 2015-06-26 | $3,133.70 | Youtube Editor XSS Vulnerability | Jasminder Pal Singh | blog | [open](http://web.archive.org/web/20241118025457/https://jasminderpalsingh.info/youtube-editor-stored-dom-based-and-self-executed-xss-vulnerability/) |
+| 2014-10-31 | $5,000 | The 5000$ Google XSS | Patrik Fehrenbach | blog | [open](http://web.archive.org/web/20231130170015/https://blog.it-securityguard.com/bugbounty-the-5000-google-xss/) |
+| 2014-10-26 | $1,337 | Youtube XSS Vulnerability (Stored to Self Executed) | Jasminder Pal Singh | blog | [open](http://web.archive.org/web/20250217071127/https://jasminderpalsingh.info/youtube-xss-vulnerability-stored-self-executed/) |
 | 2013-09-15 | $3,133.70 | XSRF and Cookie manipulation on google.com | Michele Spagnuolo | blog | [open](https://blog.miki.it/2013/9/15/xsrf-cookie-setting-google/) |
 
 ### 3.2 Tanpa reward / tidak dipublikasikan
@@ -205,18 +205,18 @@
 | 2021-03-08 | — | Google VRP N/A: SSRF Bypass with Quadzero in Google Cloud Monitoring | Omar Espino | blog | [open](https://omespino.com/write-up-google-vrp-n-a-ssrf-bypass-with-quadzero-in-google-cloud-monitoring/) |
 | 2021-02-28 | — | Metadata service MITM allows root privilege escalation (EKS / GKE) | Etienne Champetier | blog | [open](https://blog.champtar.fr/Metadata_MITM_root_EKS_GKE/) |
 | 2021-02-16 | — | Dropping a shell in Googles Cloud SQL (the speckle-umbrella story) | Imre Rad | blog | [open](https://irsl.medium.com/dropping-a-shell-in-googles-cloud-sql-the-speckle-umbrella-story-f9375bd4960d) |
-| 2021-01-27 | — | Hijacking Google Drive Files through Google Docs Sharing | santuySec | blog | [open](https://santuysec.id/2021/01/27/hijacking-google-drive-files-documents-photo-video-through-google-docs-sharing/) |
+| 2021-01-27 | — | Hijacking Google Drive Files through Google Docs Sharing | santuySec | blog | [open](http://web.archive.org/web/20210426152019/https://santuysec.id/2021/01/27/hijacking-google-drive-files-documents-photo-video-through-google-docs-sharing/) |
 | 2020-12-30 | — | Getting my first Google VRP trophies | Imre Rad | blog | [open](https://irsl.medium.com/getting-my-first-google-vrp-trophies-b56d700face) |
-| 2020-12-27 | — | Google VRP Hijacking Google Docs Screenshots | Sreeram KL | blog | [open](https://blog.geekycat.in/google-vrp-hijacking-your-screenshots/) |
+| 2020-12-27 | — | Google VRP Hijacking Google Docs Screenshots | Sreeram KL | blog | [open](http://web.archive.org/web/20230930101555/https://blog.geekycat.in/google-vrp-hijacking-your-screenshots/) |
 | 2020-12-22 | — | SSTI in Google Maps | Zohar Shacha | blog | [open](https://www.ehpus.com/post/ssti-in-google-maps) |
 | 2020-12-21 | — | Remote code execution when open a project in android studio | houjingyi | blog | [open](https://seclists.org/fulldisclosure/2020/Dec/43) |
 | 2020-12-19 | — | Google VRP: Sandboxed RCE as root on Apigee API proxies | Omar Espino | blog | [open](https://omespino.com/write-up-google-vrp-n-a-sandboxed-rce-as-root-on-apigee-api-proxies/) |
 | 2020-10-26 | — | Deciphering Googles mysterious batchexecute system | Ryan Kovatch | blog | [open](https://kovatch.medium.com/deciphering-google-batchexecute-74991e4e446c) |
-| 2020-10-15 | — | CVE-2020-15157 ContainerDrip Write-up | Brad Geesaman | blog | [open](https://darkbit.io/blog/cve-2020-15157-containerdrip) |
+| 2020-10-15 | — | CVE-2020-15157 ContainerDrip Write-up | Brad Geesaman | blog | [open](http://web.archive.org/web/20220511152642/https://darkbit.io/blog/cve-2020-15157-containerdrip) |
 | 2020-09-29 | — | Public Bucket Allowed Access to Images on Upcoming Google Cloud Blog Posts | Thomas Orlita | blog | [open](https://websecblog.com/vulns/public-google-cloud-blog-bucket/) |
 | 2020-08-26 | — | Auth bypass: Leaking Google Cloud service accounts and projects | Ezequiel Pereira | blog | [open](https://www.ezequiel.tech/2020/08/leaking-google-cloud-projects.html) |
 | 2020-08-22 | — | The Short tale of two bugs on Google Cloud Product | Sriram Kesavan | blog | [open](https://medium.com/bugbountywriteup/the-short-tale-of-two-bugs-on-google-cloud-product-google-vrp-resolved-47c913dca8fc) |
-| 2020-08-19 | — | The Confused Mailman: Sending SPF and DMARC passing mail as any Gmail or G Suite customer | Allison Husain | blog | [open](https://ezh.es/blog/2020/08/the-confused-mailman-sending-spf-and-dmarc-passing-mail-as-any-gmail-or-g-suite-customer/) |
+| 2020-08-19 | — | The Confused Mailman: Sending SPF and DMARC passing mail as any Gmail or G Suite customer | Allison Husain | blog | [open](http://web.archive.org/web/20220826231220/https://ezh.es/blog/2020/08/the-confused-mailman-sending-spf-and-dmarc-passing-mail-as-any-gmail-or-g-suite-customer/) |
 | 2020-08-18 | — | How to contact Google SRE: Dropping a shell in Cloud SQL | Ezequiel Pereira | blog | [open](https://www.ezequiel.tech/2020/08/dropping-shell-in.html) |
 | 2020-08-18 | — | Three More Google Cloud Shell Bugs Explained | David Dworken | blog | [open](https://blog.daviddworken.com/posts/cloud-shell-bugs-explained/) |
 | 2020-08-17 | — | Firebase Cloud Messaging Service Takeover | Abss | blog | [open](https://abss.me/posts/fcm-takeover/) |
@@ -232,7 +232,7 @@
 | 2019-12-09 | — | BlackAlps 2019: Google Bug Hunters | Eduardo Vela Nava | video | [open](https://www.youtube.com/watch?v=DTXUMBc1zEc) |
 | 2019-11-18 | — | XSS in GMail AMP4Email via DOM Clobbering | Michal Bentkowski | blog | [open](https://research.securitum.com/xss-in-amp4email-dom-clobbering/) |
 | 2019-09-09 | — | Combination of techniques lead to DOM Based XSS in Google | Sasi Levi | blog | [open](http://sasi2103.blogspot.com/2016/09/combination-of-techniques-lead-to-dom.html) |
-| 2019-07-10 | — | Gsuite Hangouts Chat 5k IDOR | Cameron Vincent | blog | [open](https://secreltyhiddenwriteups.blogspot.com/2018/07/gsuite-hangouts-chat-5k-idor.html) |
+| 2019-07-10 | — | Gsuite Hangouts Chat 5k IDOR | Cameron Vincent | blog | [open](http://web.archive.org/web/20260801132505/https://secreltyhiddenwriteups.blogspot.com/2018/07/gsuite-hangouts-chat-5k-idor.html) |
 | 2019-04-27 | — | Broken Access: Posting to Google private groups through any user in the group | Elber Andre | blog | [open](https://medium.com/@elber333/broken-access-posting-to-google-private-groups-through-any-user-in-the-group-3becfa818894) |
 | 2019-04-23 | — | Best Of Google VRP 2018 | Daniel Stelter-Gliese | video | [open](https://www.youtube.com/watch?v=mJwZfRXs83M) |
 | 2019-03-31 | — | XSS on Google Search: Sanitizing HTML in The Client | LiveOverflow | video | [open](https://www.youtube.com/watch?v=lG7U3fuNw3A) |
@@ -246,7 +246,7 @@
 | 2018-10-04 | — | GoogleMeetRoulette: Joining random meetings | Martin Vigo | blog | [open](https://www.martinvigo.com/googlemeetroulette/) |
 | 2018-09-05 | — | Reflected XSS in Google Code Jam | Thomas Orlita | blog | [open](https://websecblog.com/vulns/reflected-xss-in-google-code-jam/) |
 | 2018-08-22 | — | Liking GitHub repositories on behalf of other users: Stored XSS in WebComponents.org | Thomas Orlita | blog | [open](https://websecblog.com/vulns/stored-xss-in-webcomponents-org/) |
-| 2018-05-25 | — | Waze remote vulnerabilities | PanguTeam | blog | [open](http://blog.appscan.io/index.php/2018/05/25/waze-remote-vulnerability-technical-report/) |
+| 2018-05-25 | — | Waze remote vulnerabilities | PanguTeam | blog | [open](http://web.archive.org/web/20210426142448/http://blog.appscan.io/index.php/2018/05/25/waze-remote-vulnerability-technical-report/) |
 | 2018-03-28 | — | Stored XSS on biz.waze.com | Rojan Rijal | blog | [open](https://sites.google.com/securifyinc.com/vrp-writeups/waze/waze-xss) |
 | 2018-02-19 | — | Google bugs stories and the shiny pixelbook | Missoum Said | blog | [open](https://web.archive.org/web/20210426142214/https://bughunt1307.herokuapp.com/googlebugs.html) |
 | 2017-06-21 | — | nullcon Goa 2017: Great Bugs In Google VRP In 2016 | Martin Straka and Karshan Sharma | video | [open](https://www.youtube.com/watch?v=zs_nEJ9fh_4) |
