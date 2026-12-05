@@ -6,6 +6,8 @@
 
 ## Apa itu file upload vulnerabilities?
 
+![file upload vulnerabilities](images/overview/file-upload.png)
+
 ## Apa dampak dari file upload vulnerabilities?
 
 ## Bagaimana file upload vulnerabilities muncul?
