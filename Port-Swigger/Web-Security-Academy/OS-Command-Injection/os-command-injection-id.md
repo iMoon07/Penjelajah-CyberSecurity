@@ -12,6 +12,17 @@
 
 ### Lab: OS command injection, kasus sederhana
 
+<details>
+<summary>Detail lab, screenshot & walkthrough 0.1</summary>
+
+**Screenshots:**
+
+##### Tutorial
+
+##### Referensi
+
+</details>
+
 ## Command yang berguna
 
 ## Kerentanan blind OS command injection
@@ -20,13 +31,38 @@
 
 ### Lab: Blind OS command injection dengan time delay
 
+<details>
+<summary>Detail lab, screenshot & walkthrough 0.2</summary>
+
+**Screenshots:**
+
+##### Tutorial
+
+##### Referensi
+
+</details>
+
 ### Mengeksploitasi blind OS command injection dengan redirect output
 
 ### Lab: Blind OS command injection dengan redirect output
 
+<details>
+<summary>Detail lab, screenshot & walkthrough 0.3</summary>
+
+**Screenshots:**
+
+##### Tutorial
+
+##### Referensi
+
+</details>
+
 ### Mengeksploitasi blind OS command injection menggunakan teknik out-of-band (OAST)
 
 ### Lab: Blind OS command injection dengan interaksi out-of-band
+
+<details>
+<summary>Detail lab, screenshot & walkthrough 0.4</summary>
 
 Lab ini berisi kerentanan blind OS command injection pada fungsi feedback.
 
@@ -59,7 +95,12 @@ Video: https://www.youtube.com/watch?v=ocqIy3zsZgo
 Purpose: Solusi video "Blind OS command injection with out-of-band interaction".
 </details>
 
+</details>
+
 ### Lab: Blind OS command injection dengan eksfiltrasi data out-of-band
+
+<details>
+<summary>Detail lab, screenshot & walkthrough 0.5</summary>
 
 Lab ini berisi kerentanan blind OS command injection pada fungsi feedback.
 
@@ -90,6 +131,8 @@ Purpose: Lab ini berisi kerentanan blind OS command injection. Untuk menyelesaik
 Platform: YouTube
 Video: https://www.youtube.com/watch?v=SliqOK3RgEA
 Purpose: Solusi video "Blind OS command injection with out-of-band data exfiltration".
+</details>
+
 </details>
 
 ## Cara menyuntikkan command OS
