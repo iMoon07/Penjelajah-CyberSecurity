@@ -92,29 +92,29 @@ You can log in to your own account using the following credentials:`wiener:peter
 
 **Screenshots:**
 
-![Login — login as wiener](images/lab-0.1-remote-code-execution-via-web-shell-upload/01-login.png)
+![Login page — lab: RCE via web shell upload (not solved)](images/lab-0.1-remote-code-execution-via-web-shell-upload/01-login.png)
 
-![My Account — avatar upload form](images/lab-0.1-remote-code-execution-via-web-shell-upload/02-my-account.png)
+![My Account — logged in as wiener:peter](images/lab-0.1-remote-code-execution-via-web-shell-upload/02-my-account.png)
 
-![Payload — create php file via nvim](images/lab-0.1-remote-code-execution-via-web-shell-upload/03-payload-nvim.png)
+![Create payload exploit.php in nvim — file_get_contents('/home/carlos/secret')](images/lab-0.1-remote-code-execution-via-web-shell-upload/03-payload-nvim.png)
 
-![File picker — select payload php](images/lab-0.1-remote-code-execution-via-web-shell-upload/04-file-picker.png)
+![File picker — select exploit.php to upload](images/lab-0.1-remote-code-execution-via-web-shell-upload/04-file-picker.png)
 
-![Avatar — upload success](images/lab-0.1-remote-code-execution-via-web-shell-upload/05-avatar-uploaded.png)
+![Avatar upload success — no validation, file stored](images/lab-0.1-remote-code-execution-via-web-shell-upload/05-avatar-uploaded.png)
 
-![Message — file uploaded](images/lab-0.1-remote-code-execution-via-web-shell-upload/06-uploaded-message.png)
+![Message — 'The file avatars/exploit.php has been uploaded'](images/lab-0.1-remote-code-execution-via-web-shell-upload/06-uploaded-message.png)
 
-![Burp — HTTP history](images/lab-0.1-remote-code-execution-via-web-shell-upload/07-burp-history.png)
+![Burp HTTP history — avatar upload request captured](images/lab-0.1-remote-code-execution-via-web-shell-upload/07-burp-history.png)
 
-![Burp Repeater — GET /files/avatars/...php](images/lab-0.1-remote-code-execution-via-web-shell-upload/08-repeater-request.png)
+![Repeater — GET /files/avatars/exploit.php executes the shell](images/lab-0.1-remote-code-execution-via-web-shell-upload/08-repeater-request.png)
 
-![My Account — view avatar](images/lab-0.1-remote-code-execution-via-web-shell-upload/09-my-account-view.png)
+![My Account — view uploaded avatar](images/lab-0.1-remote-code-execution-via-web-shell-upload/09-my-account-view.png)
 
-![Burp — response (secret)](images/lab-0.1-remote-code-execution-via-web-shell-upload/10-burp-response.png)
+![Burp response — leaks /home/carlos/secret](images/lab-0.1-remote-code-execution-via-web-shell-upload/10-burp-response.png)
 
-![Submit solution — Answer](images/lab-0.1-remote-code-execution-via-web-shell-upload/11-submit-solution.png)
+![Submit solution — paste the secret as Answer](images/lab-0.1-remote-code-execution-via-web-shell-upload/11-submit-solution.png)
 
-![Lab solved](images/lab-0.1-remote-code-execution-via-web-shell-upload/12-solved.png)
+![Lab solved — RCE via web shell upload](images/lab-0.1-remote-code-execution-via-web-shell-upload/12-solved.png)
 
 ##### Tutorial
 
@@ -192,27 +192,27 @@ To solve the lab, upload a basic PHP web shell and use it to exfiltrate the cont
 
 **Screenshots:**
 
-![Login — login as wiener](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/01-login.png)
+![Login page — lab: Content-Type restriction bypass (not solved)](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/01-login.png)
 
-![My Account — avatar upload](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/02-my-account.png)
+![My Account — logged in as wiener:peter](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/02-my-account.png)
 
 ![File picker — select exploit.php](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/03-file-picker.png)
 
-![My Account](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/04-my-account.png)
+![My Account — before upload](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/04-my-account.png)
 
-![Upload rejected — application/x-php not allowed](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/05-upload-rejected.png)
+![Upload rejected — 'application/x-php not allowed' (only image/jpeg, image/png)](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/05-upload-rejected.png)
 
-![Burp — HTTP history](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/06-burp-history.png)
+![Burp HTTP history — upload request captured](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/06-burp-history.png)
 
-![Burp Repeater — upload request](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/07-repeater.png)
+![Repeater — upload request with Content-Type: application/x-php](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/07-repeater.png)
 
-![Burp Repeater — change Content-Type to image/jpeg](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/08-repeater-2.png)
+![Repeater — change Content-Type to image/jpeg (bypass the check)](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/08-repeater-2.png)
 
-![Burp Repeater — GET /files/avatars/exploit.php](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/09-get-file.png)
+![Repeater — GET /files/avatars/exploit.php returns the secret](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/09-get-file.png)
 
-![Submit solution — Answer](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/10-submit.png)
+![Submit solution — paste the secret as Answer](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/10-submit.png)
 
-![Lab solved](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/11-solved.png)
+![Lab solved — Content-Type restriction bypass](images/lab-0.2-web-shell-upload-via-content-type-restriction-bypass/11-solved.png)
 
 ##### Tutorial
 
@@ -274,47 +274,47 @@ To solve the lab, upload a basic PHP web shell and use it to exfiltrate the cont
 
 **Screenshots:**
 
-![Login — wiener:peter](images/lab-0.3-web-shell-upload-via-path-traversal/01-login.png)
+![Login page — lab: path traversal (not solved)](images/lab-0.3-web-shell-upload-via-path-traversal/01-login.png)
 
-![My Account — logged in as wiener](images/lab-0.3-web-shell-upload-via-path-traversal/02-my-account.png)
+![My Account — logged in as wiener:peter](images/lab-0.3-web-shell-upload-via-path-traversal/02-my-account.png)
 
-![Payload folder — collect-secret.php](images/lab-0.3-web-shell-upload-via-path-traversal/03-payload-folder.png)
+![Payload folder — collect-secret.php ready](images/lab-0.3-web-shell-upload-via-path-traversal/03-payload-folder.png)
 
-![First upload — stored in avatars/](images/lab-0.3-web-shell-upload-via-path-traversal/04-first-upload-avatar-dir.png)
+![First upload — file stored under avatars/ (not executed)](images/lab-0.3-web-shell-upload-via-path-traversal/04-first-upload-avatar-dir.png)
 
-![Burp — HTTP history](images/lab-0.3-web-shell-upload-via-path-traversal/05-http-history.png)
+![Burp HTTP history — avatar upload request](images/lab-0.3-web-shell-upload-via-path-traversal/05-http-history.png)
 
 ![Repeater — POST /my-account/avatar](images/lab-0.3-web-shell-upload-via-path-traversal/06-repeater-post-avatar.png)
 
-![Request body — filename field](images/lab-0.3-web-shell-upload-via-path-traversal/07-request-body-filename.png)
+![Request body — filename field in multipart form](images/lab-0.3-web-shell-upload-via-path-traversal/07-request-body-filename.png)
 
-![Lab — not solved yet](images/lab-0.3-web-shell-upload-via-path-traversal/08-lab-not-solved.png)
+![Lab still not solved — avatar not executable in avatars/](images/lab-0.3-web-shell-upload-via-path-traversal/08-lab-not-solved.png)
 
-![Upload — avatars/collect-secret.php](images/lab-0.3-web-shell-upload-via-path-traversal/09-uploaded-collect-secret.png)
+![Upload — avatars/collect-secret.php stored](images/lab-0.3-web-shell-upload-via-path-traversal/09-uploaded-collect-secret.png)
 
-![Burp — HTTP history (2)](images/lab-0.3-web-shell-upload-via-path-traversal/10-http-history-2.png)
+![Burp HTTP history (2) — second upload attempt](images/lab-0.3-web-shell-upload-via-path-traversal/10-http-history-2.png)
 
-![Payload — collect-secret.php contents](images/lab-0.3-web-shell-upload-via-path-traversal/11-payload-editor.png)
+![Payload — collect-secret.php contents (file_get_contents)](images/lab-0.3-web-shell-upload-via-path-traversal/11-payload-editor.png)
 
-![Request — filename="../collect-secret.php"](images/lab-0.3-web-shell-upload-via-path-traversal/12-filename-traversal.png)
+![Request — filename='../collect-secret.php' (path traversal)](images/lab-0.3-web-shell-upload-via-path-traversal/12-filename-traversal.png)
 
-![Response — Not Found](images/lab-0.3-web-shell-upload-via-path-traversal/13-response-not-found.png)
+![Response — Not Found (wrong traversal depth)](images/lab-0.3-web-shell-upload-via-path-traversal/13-response-not-found.png)
 
-![Burp — Decoder](images/lab-0.3-web-shell-upload-via-path-traversal/14-decoder.png)
+![Burp Decoder — inspect/encode the payload](images/lab-0.3-web-shell-upload-via-path-traversal/14-decoder.png)
 
-![Repeater — traversal upload (200)](images/lab-0.3-web-shell-upload-via-path-traversal/15-repeater-traversal-upload.png)
+![Repeater — traversal upload accepted (200)](images/lab-0.3-web-shell-upload-via-path-traversal/15-repeater-traversal-upload.png)
 
-![Repeater — GET /files/collect-secret.php](images/lab-0.3-web-shell-upload-via-path-traversal/16-get-files-collect-secret.png)
+![Repeater — GET /files/collect-secret.php executes the shell](images/lab-0.3-web-shell-upload-via-path-traversal/16-get-files-collect-secret.png)
 
-![My Account — avatar view](images/lab-0.3-web-shell-upload-via-path-traversal/17-my-account-avatar.png)
+![My Account — view avatar after traversal](images/lab-0.3-web-shell-upload-via-path-traversal/17-my-account-avatar.png)
 
-![404 — wrong path](images/lab-0.3-web-shell-upload-via-path-traversal/18-404-not-found.png)
+![404 Not Found — wrong path attempt](images/lab-0.3-web-shell-upload-via-path-traversal/18-404-not-found.png)
 
-![Secret — file_get_contents output](images/lab-0.3-web-shell-upload-via-path-traversal/19-secret-extracted.png)
+![Secret — file_get_contents output (/home/carlos/secret)](images/lab-0.3-web-shell-upload-via-path-traversal/19-secret-extracted.png)
 
 ![My Account — refresh](images/lab-0.3-web-shell-upload-via-path-traversal/20-my-account.png)
 
-![Lab solved](images/lab-0.3-web-shell-upload-via-path-traversal/21-lab-solved.png)
+![Lab solved — path traversal upload](images/lab-0.3-web-shell-upload-via-path-traversal/21-lab-solved.png)
 
 ##### Tutorial
 
@@ -383,35 +383,35 @@ To solve the lab, upload a basic PHP web shell, then use it to exfiltrate the co
 
 **Screenshots:**
 
-![Login — wiener:peter](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/01-login.png)
+![Login page — lab: extension blacklist bypass (not solved)](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/01-login.png)
 
-![My Account — logged in as wiener](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/02-my-account.png)
+![My Account — logged in as wiener:peter](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/02-my-account.png)
 
-![Payload folder](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/03-payload-folder.png)
+![Payload folder — collect-secret.php + .htaccess](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/03-payload-folder.png)
 
-![My Account — refresh](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/04-my-account-2.png)
+![My Account — before upload](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/04-my-account-2.png)
 
-![Upload — Sorry, php files are not allowed](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/05-php-not-allowed.png)
+![Upload rejected — 'Sorry, php files are not allowed'](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/05-php-not-allowed.png)
 
-![Burp — HTTP history](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/06-http-history.png)
+![Burp HTTP history — upload request](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/06-http-history.png)
 
-![Repeater — POST /my-account/avatar (php)](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/07-repeater-post-php.png)
+![Repeater — POST /my-account/avatar (php blocked)](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/07-repeater-post-php.png)
 
-![Upload — avatars/.htaccess (200)](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/08-htaccess-upload.png)
+![Upload .htaccess — 'addType application/x-httpd-php .133t' (200)](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/08-htaccess-upload.png)
 
 ![Repeater — GET /files/avatars/.htaccess](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/09-get-htaccess.png)
 
-![403 — Forbidden](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/10-403-forbidden.png)
+![403 Forbidden — .htaccess not directly accessible](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/10-403-forbidden.png)
 
-![Upload — collect-secret.133t (200)](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/11-upload-133t.png)
+![Upload shell as collect-secret.133t (maps to PHP via .htaccess)](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/11-upload-133t.png)
 
-![Repeater — GET /files/avatars/collect-secret.133t](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/12-get-133t.png)
+![Repeater — GET /files/avatars/collect-secret.133t executes](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/12-get-133t.png)
 
-![Secret — file_get_contents output](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/13-secret.png)
+![Secret — file_get_contents output (/home/carlos/secret)](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/13-secret.png)
 
-![Submit solution — Answer](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/14-answer-submit.png)
+![Submit solution — paste the secret as Answer](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/14-answer-submit.png)
 
-![Lab solved](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/15-lab-solved.png)
+![Lab solved — extension blacklist bypass](images/lab-0.4-web-shell-upload-via-extension-blacklist-bypass/15-lab-solved.png)
 
 ##### Tutorial
 
@@ -473,37 +473,37 @@ To solve the lab, upload a basic PHP web shell, then use it to exfiltrate the co
 
 **Screenshots:**
 
-![Login — wiener:peter](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/01-login.png)
+![Login page — lab: obfuscated file extension (not solved)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/01-login.png)
 
-![My Account — logged in as wiener](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/02-my-account.png)
+![My Account — logged in as wiener:peter](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/02-my-account.png)
 
-![Payload folder](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/03-payload-folder.png)
+![Payload folder — collect-secret.php](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/03-payload-folder.png)
 
-![My Account — refresh](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/04-my-account-2.png)
+![My Account — before upload](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/04-my-account-2.png)
 
-![Upload — Sorry, only JPG & PNG files are allowed](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/05-jpg-png-only.png)
+![Upload rejected — 'Sorry, only JPG & PNG files are allowed'](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/05-jpg-png-only.png)
 
-![Burp — HTTP history](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/06-http-history.png)
+![Burp HTTP history — upload request](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/06-http-history.png)
 
-![Repeater — POST /my-account/avatar (php)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/07-repeater-post-php.png)
+![Repeater — POST /my-account/avatar (php blocked)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/07-repeater-post-php.png)
 
-![Upload — collect-secret.php.jpg (200)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/08-upload-php-jpg.png)
+![Upload obfuscated name — filename='collect-secret.php.jpg' (200)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/08-upload-php-jpg.png)
 
-![Repeater — GET /files/avatars/collect-secret.php.jpg](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/09-get-php-jpg.png)
+![Repeater — GET /files/avatars/collect-secret.php.jpg (served as image)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/09-get-php-jpg.png)
 
-![Not executed — .jpg served as image](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/10-not-executed.png)
+![Not executed — .jpg served as image, PHP not run](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/10-not-executed.png)
 
-![Reference — ASCII table (%00 null byte)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/11-ascii-table.png)
+![Reference — ASCII table (for %00 null byte)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/11-ascii-table.png)
 
-![Upload — collect-secret.php%00.jpg (200)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/12-upload-nullbyte.png)
+![Upload with null byte — filename='collect-secret.php%00.jpg' (200)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/12-upload-nullbyte.png)
 
-![Repeater — GET /files/avatars/collect-secret.php](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/13-get-php.png)
+![Repeater — GET /files/avatars/collect-secret.php (runs as PHP)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/13-get-php.png)
 
-![Secret — file_get_contents output](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/14-secret.png)
+![Secret — file_get_contents output (/home/carlos/secret)](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/14-secret.png)
 
 ![My Account — refresh](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/15-my-account-3.png)
 
-![Lab solved](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/16-lab-solved.png)
+![Lab solved — obfuscated file extension](images/lab-0.5-web-shell-upload-via-obfuscated-file-extension/16-lab-solved.png)
 
 ##### Tutorial
 
@@ -557,47 +557,47 @@ To solve the lab, upload a basic PHP webshell, then use it to exfiltrate the con
 
 **Screenshots:**
 
-![Login — wiener:peter](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/01-login.png)
+![Login page — lab: polyglot web shell (not solved)](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/01-login.png)
 
-![My Account — logged in as wiener](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/02-my-account.png)
+![My Account — logged in as wiener:peter](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/02-my-account.png)
 
-![Payload folder](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/03-payload-folder.png)
+![Payload folder — collect-secret.php](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/03-payload-folder.png)
 
-![Lab — not solved yet](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/04-lab-not-solved.png)
+![Lab still not solved](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/04-lab-not-solved.png)
 
-![Upload — Error: file is not a valid image](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/05-upload-phpjpg-error.png)
+![Upload rejected — 'Error: file is not a valid image'](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/05-upload-phpjpg-error.png)
 
-![Burp — HTTP history](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/06-http-history.png)
+![Burp HTTP history — upload request](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/06-http-history.png)
 
 ![Repeater — POST /my-account/avatar (rce.php)](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/07-repeater-post-rce.png)
 
-![Research — polyglot JPEG + PHP](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/08-polyglot-research.png)
+![Research — polyglot JPEG + PHP (valid image header + code)](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/08-polyglot-research.png)
 
-![File manager — rce.jpg](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/09-file-manager-rce-jpg.png)
+![File manager — rce.jpg polyglot file](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/09-file-manager-rce-jpg.png)
 
-![My Account — refresh](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/10-my-account-2.png)
+![My Account — before upload](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/10-my-account-2.png)
 
-![Upload — avatars/rce.jpg](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/11-upload-rce-jpg.png)
+![Upload rce.jpg — valid JPEG, passes content check](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/11-upload-rce-jpg.png)
 
 ![Repeater — POST rce.jpg (200)](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/12-post-rce-jpg.png)
 
-![Upload — rce.php polyglot (image/jpeg, 200)](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/13-upload-rce-php-polyglot.png)
+![Upload rce.php as image/jpeg — polyglot accepted (200)](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/13-upload-rce-php-polyglot.png)
 
-![Repeater — GET /files/avatars/rce.php](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/14-get-rce-php.png)
+![Repeater — GET /files/avatars/rce.php executes the polyglot](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/14-get-rce-php.png)
 
-![RCE — ?command=id](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/15-command-id.png)
+![RCE — /files/avatars/rce.php?command=id](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/15-command-id.png)
 
 ![RCE — ?command=cat /etc/passwd](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/16-command-passwd.png)
 
-![Repeater — GET rce.php](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/17-get-rce.png)
+![Repeater — GET rce.php (command execution)](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/17-get-rce.png)
 
-![RCE — ?command=cat /home/carlos/secret](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/18-command-secret.png)
+![RCE — ?command=cat /home/carlos/secret leaks the secret](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/18-command-secret.png)
 
-![RCE — secret | uniq](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/19-command-secret-uniq.png)
+![RCE — ?command=cat /home/carlos/secret | uniq](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/19-command-secret-uniq.png)
 
 ![My Account — refresh](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/20-my-account-3.png)
 
-![Lab solved](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/21-lab-solved.png)
+![Lab solved — polyglot web shell RCE](images/lab-0.6-remote-code-execution-via-polyglot-web-shell-upload/21-lab-solved.png)
 
 ##### Tutorial
 
