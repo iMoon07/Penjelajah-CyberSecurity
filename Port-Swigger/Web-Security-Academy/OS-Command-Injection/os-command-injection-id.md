@@ -28,7 +28,69 @@
 
 ### Lab: Blind OS command injection dengan interaksi out-of-band
 
+Lab ini berisi kerentanan blind OS command injection pada fungsi feedback.
+
+Aplikasi mengeksekusi shell command yang berisi detail buatan pengguna. Command dieksekusi secara asynchronous dan tidak berpengaruh pada respons aplikasi. Tidak memungkinkan untuk me-redirect output ke lokasi yang bisa kamu akses. Namun, kamu bisa memicu interaksi out-of-band dengan domain eksternal.
+
+Untuk menyelesaikan lab, eksploitasi kerentanan blind OS command injection untuk mengeluarkan DNS lookup ke Burp Collaborator.
+
+> Catatan: Untuk mencegah platform Academy dipakai menyerang pihak ketiga, firewall kami memblokir interaksi antara lab dan sistem eksternal sembarang. Untuk menyelesaikan lab, kamu harus memakai server public default Burp Collaborator.
+
+##### Tutorial
+
+1. Lab ini membutuhkan **Burp Collaborator** (Burp Suite Professional).
+2. **Tidak dikerjakan** — dilewati karena butuh server public default Burp Collaborator.
+
+##### Referensi
+
+<details>
+<summary>4. Command Injection - Lab #4 Blind OS command injection with out-of-band interaction — Rana Khalil</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=GUT03VBj7Vc
+Purpose: Lab ini berisi kerentanan blind OS command injection pada fungsi feedback. Untuk menyelesaikan lab, eksploitasi kerentanan untuk mengeluarkan DNS lookup ke Burp Collaborator.
+</details>
+
+<details>
+<summary>Blind OS command injection with out-of-band interaction — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=ocqIy3zsZgo
+Purpose: Solusi video "Blind OS command injection with out-of-band interaction".
+</details>
+
 ### Lab: Blind OS command injection dengan eksfiltrasi data out-of-band
+
+Lab ini berisi kerentanan blind OS command injection pada fungsi feedback.
+
+Aplikasi mengeksekusi shell command yang berisi detail buatan pengguna. Command dieksekusi secara asynchronous dan tidak berpengaruh pada respons aplikasi. Tidak memungkinkan untuk me-redirect output ke lokasi yang bisa kamu akses. Namun, kamu bisa memicu interaksi out-of-band dengan domain eksternal.
+
+Untuk menyelesaikan lab, jalankan command `whoami` dan eksfiltrasi output-nya via DNS query ke Burp Collaborator. Kamu perlu memasukkan nama user saat ini untuk menyelesaikan lab.
+
+> Catatan: Untuk mencegah platform Academy dipakai menyerang pihak ketiga, firewall kami memblokir interaksi antara lab dan sistem eksternal sembarang. Untuk menyelesaikan lab, kamu harus memakai server public default Burp Collaborator.
+
+##### Tutorial
+
+1. Lab ini membutuhkan **Burp Collaborator** (Burp Suite Professional).
+2. **Tidak dikerjakan** — dilewati karena butuh server public default Burp Collaborator.
+
+##### Referensi
+
+<details>
+<summary>5. Command Injection - Lab #5 Blind OS command injection with out-of-band data exfiltration — Rana Khalil</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=oAYwt19DlGw
+Purpose: Lab ini berisi kerentanan blind OS command injection. Untuk menyelesaikan lab, jalankan `whoami` dan eksfiltrasi output via DNS query ke Burp Collaborator.
+</details>
+
+<details>
+<summary>Blind OS command injection with out-of-band data exfiltration — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=SliqOK3RgEA
+Purpose: Solusi video "Blind OS command injection with out-of-band data exfiltration".
+</details>
 
 ## Cara menyuntikkan command OS
 
