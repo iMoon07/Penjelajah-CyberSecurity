@@ -114,9 +114,9 @@ To solve the lab, perform a SQL injection attack that causes the application to 
 
 **Screenshots:**
 
-![Lab: SQL injection in WHERE clause — not solved](images/lab-0.1-retrieving-hidden-data/access-lab-0.1.png)
+![Lab: SQL injection in WHERE clause — Open labs](images/lab-0.1-retrieving-hidden-data/access-lab-0.1.png)
 
-![Burp — intercept category request](images/lab-0.1-retrieving-hidden-data/intercept-01.png)
+![Burp — Parameters Lifestyle](images/lab-0.1-retrieving-hidden-data/parameter-Lifestyles-0.1.png)
 
 ![Repeater — single quote `Lifestyle'` causes 500 error](images/lab-0.1-retrieving-hidden-data/01-error-single-quote.png)
 
@@ -204,7 +204,7 @@ This lab contains a SQL Injection vulnerability in the login function.
 
 **Screenshots:**
 
-![Lab: SQL injection login bypass — not solved](images/lab-0.2-login-bypass/access-lab-0.2.png)
+![Lab: SQL injection login bypass — Open labs](images/lab-0.2-login-bypass/access-lab-0.2.png)
 
 ![Login — My account page](images/lab-0.2-login-bypass/go-my-account-and-login-0.2.png)
 
@@ -357,6 +357,8 @@ To solve the lab, determine the number of columns returned by the query by perfo
 3. Column count with `ORDER BY`:
    ```sql
    category=' ORDER BY 1--    → 200
+   category=' ORDER BY 2--    → 200
+   category=' ORDER BY 3--    → 200
    category=' ORDER BY 4--    → 500 (three columns)
    ```
 4. `category=' UNION SELECT 1,2,3--` → `500`.
