@@ -12,16 +12,37 @@
 
 ### Lab: OS command injection, kasus sederhana
 
+Lab ini berisi kerentanan OS command injection pada fitur pengecekan stok produk. Aplikasi mengeksekusi shell command yang berisi product ID dan store ID buatan pengguna, dan mengembalikan output mentah dari command tersebut di responsnya.
+
+Untuk menyelesaikan lab, jalankan command `whoami` dan ambil output-nya.
+
 <details>
 <summary>Detail lab, screenshot & walkthrough 0.1</summary>
 
 **Screenshots:**
 
+![Halaman produk — cek stok](images/lab-0.1-os-command-injection-simple-case/01-product-page-stock-check.png)
+
+![Burp Suite — request/response cek stok normal](images/lab-0.1-os-command-injection-simple-case/02-burp-stock-request-response.png)
+
+![Burp Suite — test karakter pipe syntax error](images/lab-0.1-os-command-injection-simple-case/03-test-pipe-character-syntax-error.png)
+
+![Burp Suite — injeksi command baca /etc/passwd](images/lab-0.1-os-command-injection-simple-case/04-command-injection-etc-passwd.png)
+
+![Lab selesai — whoami mengembalikan academy](images/lab-0.1-os-command-injection-simple-case/05-lab-solved.png)
+
+![Overview halaman produk](images/lab-0.1-os-command-injection-simple-case/06-product-page-overview.png)
+
 ##### Tutorial
 
-##### Referensi
+1. Buka halaman produk, klik "Check stock"
+2. Intercept di Burp: `POST /product/stock` dengan `productId=2&storeId=1`
+3. Test injeksi: `storeId=1|` → syntax error konfirmasi eksekusi shell
+4. Injeksi `storeId=1|cat /etc/passwd` → mengembalikan daftar user
+5. Untuk solusi: `storeId=1|whoami` → mengembalikan `academy`
+6. Submit `academy` untuk menyelesaikan lab
 
-</details>
+##### Referensi
 
 ## Command yang berguna
 
@@ -34,13 +55,32 @@
 <details>
 <summary>Detail lab, screenshot & walkthrough 0.2</summary>
 
+Untuk menyelesaikan lab, eksploitasi kerentanan blind OS command injection untuk menyebabkan delay 10 detik.
+
 **Screenshots:**
+
+![Halaman feedback](images/lab-0.2-blind-time-delays/01-feedback-page.png)
+
+![Burp Suite — submit feedback normal](images/lab-0.2-blind-time-delays/02-burp-normal-feedback-submit.png)
+
+![Burp Suite — test injeksi sleep 10](images/lab-0.2-blind-time-delays/03-test-injection-sleep-10.png)
+
+![Burp Suite — test injeksi sleep 10 spasi](images/lab-0.2-blind-time-delays/04-test-injection-sleep-10-spaced.png)
+
+![Burp Suite — response delay 10 detik](images/lab-0.2-blind-time-delays/05-response-10-sec-delay.png)
+
+![Lab selesai](images/lab-0.2-blind-time-delays/06-lab-solved.png)
 
 ##### Tutorial
 
-##### Referensi
+1. Buka halaman feedback, isi form, submit normal
+2. Intercept di Burp: `POST /feedback/submit` dengan `email=iMoon07@portswigger.com`
+3. Test injeksi: `email=iMoon07@portswigger.com||sleep 10||` — response butuh ~10 detik
+4. Konfirmasi dengan payload spasi: `email=iMoon07@portswigger.com|| sleep 10 ||` — delay 10 detik sama
+5. Burp menampilkan "Done 114 bytes | 10.195 millis" konfirmasi blind RCE via time delay
+6. Lab selesai
 
-</details>
+##### Referensi
 
 ### Mengeksploitasi blind OS command injection dengan redirect output
 

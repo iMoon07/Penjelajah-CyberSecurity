@@ -51,47 +51,148 @@ Placing the additional command separator `&` after the injected command is usefu
 
 ### Lab: OS command injection, simple case
 
-This lab contains a blind OS command injection vulnerability in the feedback function.
+This lab contains an OS command injection vulnerability in the product stock checker. The application executes a shell command containing user-supplied product and store IDs, and returns the raw output from the command in its response.
 
-The application executes a shell command containing the user-supplied details. The output from the command is not returned in the response. However, you can use output redirection to capture the output from the command. There is a writable folder at 
-
-```
-/var/www/images/
-```
+To solve the lab, execute the `whoami` command and retrieve the output.
 
 <details>
 <summary>Lab details, screenshots & walkthrough 0.1</summary>
 
-The application serves the images for the product catalog from this location. You can redirect the output from the injected command to a file in this folder, and then use the image loading URL to retrieve the contents of the file.
-
-To solve the lab, execute the `whoami` command and retrieve the output.
-
 **Screenshots:**
+
+![Product page — stock check](images/lab-0.1-os-command-injection-simple-case/01-product-page-stock-check.png)
+
+![Burp Suite — normal stock check request/response](images/lab-0.1-os-command-injection-simple-case/02-burp-stock-request-response.png)
+
+![Burp Suite — test pipe character syntax error](images/lab-0.1-os-command-injection-simple-case/03-test-pipe-character-syntax-error.png)
+
+![Burp Suite — command injection reading /etc/passwd](images/lab-0.1-os-command-injection-simple-case/04-command-injection-etc-passwd.png)
+
+![Lab solved — whoami returns academy](images/lab-0.1-os-command-injection-simple-case/05-lab-solved.png)
+
+![Product page overview](images/lab-0.1-os-command-injection-simple-case/06-product-page-overview.png)
 
 ##### Tutorial
 
+1. Navigate to product page, click "Check stock"
+2. Intercept in Burp: `POST /product/stock` with `productId=2&storeId=1`
+3. Test injection: `storeId=1|` → syntax error confirms shell execution
+4. Inject `storeId=1|cat /etc/passwd` → returns user list
+5. For solution: `storeId=1|whoami` → returns `academy`
+6. Submit `academy` to complete lab
 
 ##### Reference
+
+<details>
+<summary>1. Command Injection - Lab #1 OS command injection, simple case — Rana Khalil </summary>
+
+Video: https://www.youtube.com/watch?v=GDUadTiXXVk
+Purpose: In this video, we cover Lab #1 in the Command Injection module of the Web Security Academy. This lab contains an OS command injection vulnerability in the product stock checker. The application executes a shell command containing user-supplied product and store IDs, and returns the raw output from the command in its response. To solve the lab, we execute the whoami command to determine the name of the current user.
+
+</details>
+
+<details>
+<summary>2. OS Command Injection - Simple Case by z3nsh3ll</summary>
+
+Video: https://www.youtube.com/watch?v=fyloiMlGNFI
+Purpose: In this video we answer the question 'What is OS Command injection'. We also see a demonstration of the concept with a simple example where a web server is vulnerable to this type of exploit.
+</details>
+
+<details>
+<summary>3. OS Command Injection, simple case — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=clUDnn66BR8
+Purpose: This video shows the lab solution of "OS command injection, simple case" from Web Security Academy (Portswigger)
+
+</details>
 
 </details>
 
 ## Useful commands
 
+After you identify OS command injection vulnerability, it's useful to execute some initial commands to obtain information about the system. Below is a summary of some commands that are useful on Linux and Windows platforms:
+
+| Purpose of command | Linux | Windows |
+|---|---|---|
+| Name of current user | `whoami` | `whoami` |
+| Operating system | `uname -a` | `ver` |
+| Network configuration | `ifconfig` | `ipconfig /all` |
+| Network connections | `netstat -an` | `netstat -an` |
+| Running processes | `ps -ef` | `tasklist` |
+
 ## Blind OS command injection vulnerabilities
+
+Many instances of OS command injection are blind vulnerabilities. This means that the application does not return the output from the command within its HTTP response. Blind vulnerabilities can still be exploited, but different techniques are required.
+
+As an example, imagine a website that lets users submit feedback about the site. The user enters their email address and feedback message. The server-side application then generates an email to a site administrator containing the feedback. To do this, it calls out to the `mail` program with the submitted details:
+
+```
+mail -s "This site is great" -aFrom:peter@normal-user.net feedback@vulnerable-website.com
+```
+The output from the `mail` command (if any) is not returned in the application's responses, so using the `echo` payload won't work. In this situation, you can use a variety of other techniques to detect and exploit a vulnerability.
 
 ### Detecting blind OS command injection using time delays
 
+You can use an injected command to trigger a time delay, enabling you to confirm that the command was executed based on the time that the application takes to respond. The `ping` command is a good way to do this, because lets you specify the number of ICMP packets to send. This enables you to control the time taken for the command to run:
+
+```
+& ping -c 10 127.0.0.1 &
+```
+This command causes the application to ping its loopback network adapter for 10 seconds.
+
 ### Lab: Blind OS command injection with time delays
+
+This lab contains a blind OS command injection vulnerability in the feedback function.
+
+The application executes a shell command containing the user-supplied details. The output from the command is not returned in the response.
 
 <details>
 <summary>Lab details, screenshots & walkthrough 0.2</summary>
 
+To solve the lab, exploit the blind OS command injection vulnerability to cause a 10 second delay.
 
 **Screenshots:**
 
+![Feedback page](images/lab-0.2-blind-time-delays/01-feedback-page.png)
+
+![Burp Suite — normal feedback submit](images/lab-0.2-blind-time-delays/02-burp-normal-feedback-submit.png)
+
+![Burp Suite — test injection with sleep 10](images/lab-0.2-blind-time-delays/03-test-injection-sleep-10.png)
+
+![Burp Suite — test injection with spaced sleep 10](images/lab-0.2-blind-time-delays/04-test-injection-sleep-10-spaced.png)
+
+![Burp Suite — response showing 10 sec delay](images/lab-0.2-blind-time-delays/05-response-10-sec-delay.png)
+
+![Lab solved](images/lab-0.2-blind-time-delays/06-lab-solved.png)
+
 ##### Tutorial
 
+1. Open feedback page, fill form, submit normally
+2. Intercept in Burp: `POST /feedback/submit` with `email=iMoon07@portswigger.com`
+3. Test injection: `email=iMoon07@portswigger.com||sleep 10||` — response takes ~10 seconds
+4. Confirm with spaced payload: `email=iMoon07@portswigger.com|| sleep 10 ||` — same 10s delay
+5. Burp shows "Done 114 bytes | 10.195 millis" confirming blind RCE via time delay
+6. Lab solved
+
 ##### Reference
+
+<details>
+<summary>4. Command Injection - Lab #2 Blind OS command injection with time delays — Rana Khalil </summary>
+
+Video: https://www.youtube.com/watch?v=YHQXfPWo1vI
+Purpose: In this video, we cover Lab #2 in the Command Injection module of the Web Security Academy. This lab contains a blind OS command injection vulnerability in the feedback function. The application executes a shell command containing the user-supplied details. The output from the command is not returned in the response. To solve the lab, we exploit the blind OS command injection vulnerability to cause a 10 second delay.
+
+</details>
+
+<details>
+<summary>5. Blind OS Command Injection, with time delays — Michael Sommer</summary>
+
+Platform: YouTube
+Video: https://www.youtube.com/watch?v=clUDnn66BR8
+Purpose: This video shows the lab solution of "Blind OS command injection with time delays" from Web Security Academy (Portswigger)
+
+</details>
 
 </details>
 
