@@ -22,9 +22,7 @@ Dalam beberapa kasus, penyerang dapat menulis file sembarang pada server, yang m
 
 Bayangkan aplikasi belanja online yang menampilkan gambar barang dijual. Aplikasi ini dapat memuat gambar menggunakan HTML berikut:
 
-```html
-<img src="/loadImage?filename=218.png">
-```
+`<img src="/loadImage?filename=218.png">`
 
 URL `loadImage` mengambil parameter `filename` dan mengembalikan isi file yang ditentukan. File gambar disimpan di disk pada lokasi `/var/www/images/`. Untuk mengembalikan gambar, aplikasi menambahkan nama file yang diminta ke direktori dasar dan menggunakan API sistem file untuk membaca isi file. Dengan kata lain, aplikasi membaca dari jalur file berikut:
 
