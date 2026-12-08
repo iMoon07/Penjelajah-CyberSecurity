@@ -6,9 +6,11 @@
 
 ## What is path traversal?
 
-![Path Traversal](images/overview/Path-Traversal.png)
+![Path Traversal](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/overview/Path-Traversal.png)
 
-Path traversal is also known as directory traversal. These vulnerabilities enable an attacker to read arbitrary files on the server that is running an application. This might include:
+Path traversal is also known as directory traversal. These vulnerabilities enable an attacker to read arbitrary files on the server that is running an application. 
+
+This might include:
 
 - Application code and data.
 - Credentials for back-end systems.
@@ -62,11 +64,11 @@ To solve the lab, retrieve the contents of the `/etc/passwd` file.
 
 **Screenshots:**
 
-![Lab 0.1 — Open File path traversal simple case lab page](images/lab-0.1-file-path-traversal-simple-case/lab-0.1-open-lab-page.png)
-![Lab 0.1 — Burp Proxy history shows parameter filename=10.jpg](images/lab-0.1-file-path-traversal-simple-case/lab-0.1-burp-history-filename-10.jpg.png)
-![Lab 0.1 — Repeater original image response filename=10.jpg](images/lab-0.1-file-path-traversal-simple-case/lab-0.1-repeater-original-image-10.jpg.png)
-![Lab 0.1 — Repeater filename=../../../etc/passwd leaks /etc/passwd content](images/lab-0.1-file-path-traversal-simple-case/lab-0.1-repeater-traversal-etc-passwd-leaked.png)
-![Lab 0.1 — Congratulations lab solved](images/lab-0.1-file-path-traversal-simple-case/lab-0.1-congratulations-solved.png)
+![Lab 0.1 — Open File path traversal simple case lab page](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.1-file-path-traversal-simple-case/lab-0.1-open-lab-page.png)
+![Lab 0.1 — Burp Proxy history shows parameter filename=10.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.1-file-path-traversal-simple-case/lab-0.1-burp-history-filename-10.jpg.png)
+![Lab 0.1 — Repeater original image response filename=10.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.1-file-path-traversal-simple-case/lab-0.1-repeater-original-image-10.jpg.png)
+![Lab 0.1 — Repeater filename=../../../etc/passwd leaks /etc/passwd content](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.1-file-path-traversal-simple-case/lab-0.1-repeater-traversal-etc-passwd-leaked.png)
+![Lab 0.1 — Congratulations lab solved](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.1-file-path-traversal-simple-case/lab-0.1-congratulations-solved.png)
 
 ##### Tutorial
 
@@ -131,12 +133,12 @@ To solve the lab, retrieve the contents of the `/etc/passwd` file.
 
 **Screenshots:**
 
-![Lab 0.2 — Open File path traversal absolute path bypass lab page](images/lab-0.2-absolute-path-bypass/lab-0.2-open-lab-page.png)
-![Lab 0.2 — Burp Proxy history shows parameter filename=1.jpg](images/lab-0.2-absolute-path-bypass/lab-0.2-burp-history-filename-1.jpg.png)
-![Lab 0.2 — Repeater original image response filename=1.jpg](images/lab-0.2-absolute-path-bypass/lab-0.2-repeater-original-image-1.jpg.png)
-![Lab 0.2 — Repeater filename=../../../etc/passwd blocked 400 No such file](images/lab-0.2-absolute-path-bypass/lab-0.2-repeater-traversal-blocked-no-such-file.png)
-![Lab 0.2 — Repeater filename=/etc/passwd absolute path bypass leaks /etc/passwd](images/lab-0.2-absolute-path-bypass/lab-0.2-repeater-absolute-path-etc-passwd-leaked.png)
-![Lab 0.2 — Congratulations lab solved](images/lab-0.2-absolute-path-bypass/lab-0.2-congratulations-solved.png)
+![Lab 0.2 — Open File path traversal absolute path bypass lab page](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.2-absolute-path-bypass/lab-0.2-open-lab-page.png)
+![Lab 0.2 — Burp Proxy history shows parameter filename=1.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.2-absolute-path-bypass/lab-0.2-burp-history-filename-1.jpg.png)
+![Lab 0.2 — Repeater original image response filename=1.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.2-absolute-path-bypass/lab-0.2-repeater-original-image-1.jpg.png)
+![Lab 0.2 — Repeater filename=../../../etc/passwd blocked 400 No such file](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.2-absolute-path-bypass/lab-0.2-repeater-traversal-blocked-no-such-file.png)
+![Lab 0.2 — Repeater filename=/etc/passwd absolute path bypass leaks /etc/passwd](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.2-absolute-path-bypass/lab-0.2-repeater-absolute-path-etc-passwd-leaked.png)
+![Lab 0.2 — Congratulations lab solved](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.2-absolute-path-bypass/lab-0.2-congratulations-solved.png)
 
 ##### Tutorial
 
@@ -198,11 +200,11 @@ To solve the lab, retrieve the contents of the `/etc/passwd` file.
 
 **Screenshots:**
 
-![Lab 0.3 — Open File path traversal non-recursive stripping lab page](images/lab-0.3-non-recursive-stripping/lab-0.3-open-lab-page.png)
-![Lab 0.3 — Burp Proxy history shows parameter filename=18.jpg](images/lab-0.3-non-recursive-stripping/lab-0.3-burp-history-filename-18.jpg.png)
-![Lab 0.3 — Repeater original image response filename=18.jpg](images/lab-0.3-non-recursive-stripping/lab-0.3-repeater-original-image-18.jpg.png)
-![Lab 0.3 — Repeater nested traversal leaks /etc/passwd content](images/lab-0.3-non-recursive-stripping/lab-0.3-repeater-nested-traversal-etc-passwd-leaked.png)
-![Lab 0.3 — Congratulations lab solved](images/lab-0.3-non-recursive-stripping/lab-0.3-congratulations-solved.png)
+![Lab 0.3 — Open File path traversal non-recursive stripping lab page](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.3-non-recursive-stripping/lab-0.3-open-lab-page.png)
+![Lab 0.3 — Burp Proxy history shows parameter filename=18.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.3-non-recursive-stripping/lab-0.3-burp-history-filename-18.jpg.png)
+![Lab 0.3 — Repeater original image response filename=18.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.3-non-recursive-stripping/lab-0.3-repeater-original-image-18.jpg.png)
+![Lab 0.3 — Repeater nested traversal leaks /etc/passwd content](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.3-non-recursive-stripping/lab-0.3-repeater-nested-traversal-etc-passwd-leaked.png)
+![Lab 0.3 — Congratulations lab solved](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.3-non-recursive-stripping/lab-0.3-congratulations-solved.png)
 
 ##### Tutorial
 
@@ -265,14 +267,14 @@ To solve the lab, retrieve the contents of the `/etc/passwd` file.
 
 **Screenshots:**
 
-![Lab 0.4 — Open File path traversal superfluous URL-decode lab page](images/lab-0.4-superfluous-url-decode/lab-0.4-open-lab-page.png)
-![Lab 0.4 — Burp Proxy history shows parameter filename=1.jpg](images/lab-0.4-superfluous-url-decode/lab-0.4-burp-history-filename-1.jpg.png)
-![Lab 0.4 — Repeater original image response filename=1.jpg](images/lab-0.4-superfluous-url-decode/lab-0.4-repeater-original-image-1.jpg.png)
-![Lab 0.4 — Burp Decoder URL-encode slash as %2f](images/lab-0.4-superfluous-url-decode/lab-0.4-burp-decoder-slash-%2f.png)
-![Lab 0.4 — Repeater single encoded ..%2f..%2f..%2fetc/passwd blocked 400 No such file](images/lab-0.4-superfluous-url-decode/lab-0.4-repeater-single-encoded-blocked-no-such-file.png)
-![Lab 0.4 — Burp Decoder double URL-encode slash as %25%32%66](images/lab-0.4-superfluous-url-decode/lab-0.4-burp-decoder-double-encoded-%25%32%66.png)
-![Lab 0.4 — Repeater double encoded ..%25%32%66..%25%32%66..%25%32%66etc/passwd leaks /etc/passwd](images/lab-0.4-superfluous-url-decode/lab-0.4-repeater-double-encoded-etc-passwd-leaked.png)
-![Lab 0.4 — Congratulations lab solved](images/lab-0.4-superfluous-url-decode/lab-0.4-congratulations-solved.png)
+![Lab 0.4 — Open File path traversal superfluous URL-decode lab page](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.4-superfluous-url-decode/lab-0.4-open-lab-page.png)
+![Lab 0.4 — Burp Proxy history shows parameter filename=1.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.4-superfluous-url-decode/lab-0.4-burp-history-filename-1.jpg.png)
+![Lab 0.4 — Repeater original image response filename=1.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.4-superfluous-url-decode/lab-0.4-repeater-original-image-1.jpg.png)
+![Lab 0.4 — Burp Decoder URL-encode slash as %2f](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.4-superfluous-url-decode/lab-0.4-burp-decoder-slash-%2f.png)
+![Lab 0.4 — Repeater single encoded ..%2f..%2f..%2fetc/passwd blocked 400 No such file](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.4-superfluous-url-decode/lab-0.4-repeater-single-encoded-blocked-no-such-file.png)
+![Lab 0.4 — Burp Decoder double URL-encode slash as %25%32%66](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.4-superfluous-url-decode/lab-0.4-burp-decoder-double-encoded-%25%32%66.png)
+![Lab 0.4 — Repeater double encoded ..%25%32%66..%25%32%66..%25%32%66etc/passwd leaks /etc/passwd](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.4-superfluous-url-decode/lab-0.4-repeater-double-encoded-etc-passwd-leaked.png)
+![Lab 0.4 — Congratulations lab solved](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.4-superfluous-url-decode/lab-0.4-congratulations-solved.png)
 
 ##### Tutorial
 
@@ -335,11 +337,11 @@ To solve the lab, retrieve the contents of the `/etc/passwd` file.
 
 **Screenshots:**
 
-![Lab 0.5 — Open File path traversal start of path validation lab page](images/lab-0.5-start-of-path-validation/lab-0.5-open-lab-page.png)
-![Lab 0.5 — Burp Proxy history shows parameter filename=/var/www/images/1.jpg](images/lab-0.5-start-of-path-validation/lab-0.5-burp-history-filename-var-www-images-1.jpg.png)
-![Lab 0.5 — Repeater original image response /var/www/images/1.jpg](images/lab-0.5-start-of-path-validation/lab-0.5-repeater-original-image-var-www-images-1.jpg.png)
-![Lab 0.5 — Repeater /var/www/images/../../../etc/passwd leaks /etc/passwd content](images/lab-0.5-start-of-path-validation/lab-0.5-repeater-var-www-images-traversal-etc-passwd-leaked.png)
-![Lab 0.5 — Congratulations lab solved](images/lab-0.5-start-of-path-validation/lab-0.5-congratulations-solved.png)
+![Lab 0.5 — Open File path traversal start of path validation lab page](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.5-start-of-path-validation/lab-0.5-open-lab-page.png)
+![Lab 0.5 — Burp Proxy history shows parameter filename=/var/www/images/1.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.5-start-of-path-validation/lab-0.5-burp-history-filename-var-www-images-1.jpg.png)
+![Lab 0.5 — Repeater original image response /var/www/images/1.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.5-start-of-path-validation/lab-0.5-repeater-original-image-var-www-images-1.jpg.png)
+![Lab 0.5 — Repeater /var/www/images/../../../etc/passwd leaks /etc/passwd content](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.5-start-of-path-validation/lab-0.5-repeater-var-www-images-traversal-etc-passwd-leaked.png)
+![Lab 0.5 — Congratulations lab solved](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.5-start-of-path-validation/lab-0.5-congratulations-solved.png)
 
 ##### Tutorial
 
@@ -401,11 +403,11 @@ To solve the lab, retrieve the contents of the `/etc/passwd` file.
 
 **Screenshots:**
 
-![Lab 0.6 — Open File path traversal null byte bypass lab page](images/lab-0.6-null-byte-bypass/lab-0.6-open-lab-page.png)
-![Lab 0.6 — Burp Proxy history shows parameter filename=2.jpg](images/lab-0.6-null-byte-bypass/lab-0.6-burp-history-filename-2.jpg.png)
-![Lab 0.6 — Repeater original image response filename=2.jpg](images/lab-0.6-null-byte-bypass/lab-0.6-repeater-original-image-2.jpg.png)
-![Lab 0.6 — Repeater filename=../../../etc/passwd%00.png leaks /etc/passwd content](images/lab-0.6-null-byte-bypass/lab-0.6-repeater-null-byte-etc-passwd-leaked.png)
-![Lab 0.6 — Congratulations lab solved](images/lab-0.6-null-byte-bypass/lab-0.6-congratulations-solved.png)
+![Lab 0.6 — Open File path traversal null byte bypass lab page](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.6-null-byte-bypass/lab-0.6-open-lab-page.png)
+![Lab 0.6 — Burp Proxy history shows parameter filename=2.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.6-null-byte-bypass/lab-0.6-burp-history-filename-2.jpg.png)
+![Lab 0.6 — Repeater original image response filename=2.jpg](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.6-null-byte-bypass/lab-0.6-repeater-original-image-2.jpg.png)
+![Lab 0.6 — Repeater filename=../../../etc/passwd%00.png leaks /etc/passwd content](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.6-null-byte-bypass/lab-0.6-repeater-null-byte-etc-passwd-leaked.png)
+![Lab 0.6 — Congratulations lab solved](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/lab-0.6-null-byte-bypass/lab-0.6-congratulations-solved.png)
 
 ##### Tutorial
 
