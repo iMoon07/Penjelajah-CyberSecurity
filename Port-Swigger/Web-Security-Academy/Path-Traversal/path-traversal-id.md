@@ -6,7 +6,7 @@
 
 ## Apa itu Path Traversal?
 
-![Path Traversal](https://raw.githubusercontent.com/iMoon07/Penjelajah-CyberSecurity/main/Port-Swigger/Web-Security-Academy/Path-Traversal/images/images/overview/Path-Traversal.png)
+![Path Traversal](images/overview/Path-Traversal.png)
 
 Path Traversal juga dikenal sebagai Directory Traversal. Kerentanan ini memungkinkan penyerang membaca file sembarang pada server yang menjalankan aplikasi. 
 
