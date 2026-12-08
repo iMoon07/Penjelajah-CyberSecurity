@@ -1,6 +1,6 @@
 # Server-Side Request Forgery (SSRF) Attacks — PortSwigger Web Security Academy
 
-[🇬🇧 Read in English](server-side-request-forgery-ssrf-attacks-en.md)
+[🇬🇧 Read in English](ssrf-en.md)
 
 ﷽
 
