@@ -6,7 +6,7 @@
 
 ## What is path traversal?
 
-![Path Traversal](path-traversal.png)
+![Path Traversal](images/overview/path-traversal.png)
 
 Path traversal is also known as directory traversal. These vulnerabilities enable an attacker to read arbitrary files on the server that is running an application. 
 
