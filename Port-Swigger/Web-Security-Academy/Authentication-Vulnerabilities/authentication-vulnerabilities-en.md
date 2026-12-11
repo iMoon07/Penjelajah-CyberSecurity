@@ -1575,3 +1575,25 @@ if __name__ == '__main__':
 ![Delete confirm](images/12-offline-password-cracking/14-delete-confirm.png)
 
 </details>
+
+---
+
+<details>
+<summary>13. Broken brute-force protection, multiple credentials per request</summary>
+
+Status: Todo — not solved yet.
+
+Screenshots: none yet.
+
+</details>
+
+---
+
+<details>
+<summary>14. 2FA bypass using a brute-force attack</summary>
+
+Status: Todo — not solved yet.
+
+Screenshots: none yet.
+
+</details>
