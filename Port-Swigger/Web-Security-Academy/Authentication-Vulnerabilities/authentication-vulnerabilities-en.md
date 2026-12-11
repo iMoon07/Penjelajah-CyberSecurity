@@ -6,12 +6,12 @@
 
 ## Concept
 
-Authentication vulnerabilities are flaws in how an application checks who a user is — during login, password reset, and multi-factor verification. Weak error messages, timing differences, broken rate limiting, and insecure cookies or reset tokens let an attacker learn valid usernames and passwords, or bypass the second factor.
+Authentication vulnerabilities are flaws in how an application checks who a user is during login, password reset, and multi-factor verification. Weak error messages, timing differences, broken rate limiting, and insecure cookies or reset tokens let an attacker learn valid usernames and passwords, or bypass the second factor.
 
 - **Username enumeration** needs just one oracle: a different error message, a missing trailing dot, slower timing, or an account-lock message. Once a valid username is known, phase 2 is plain password brute-forcing (success = 302 to `/my-account`).
 - **Broken brute-force protection:** counters that reset on any successful login, IP blocks bypassed by spoofing `X-Forwarded-For`, and password-change forms that leak "current password correct" via a different error.
-- **2FA flaws:** session effectively authenticated before the second factor; or the `verify` cookie decides which account the code is checked against.
-- **Persistent cookies / reset flaws:** `stay-logged-in` = `base64(username:md5(password))` is crackable; reset flows that drop token validation or trust `X-Forwarded-Host` let an attacker take over the account.
+- **2FA flaws:** session effectively authenticated before the second factor. Or the `verify` cookie decides which account the code is checked against.
+- **Persistent cookies / reset flaws:** `stay-logged-in` = `base64(username:md5(password))` is crackable. Reset flows that drop token validation or trust `X-Forwarded-Host` let an attacker take over the account.
 - **Prevention:** identical responses and timing for valid/invalid users, per-account + per-IP rate limiting with backoff, MFA enforced server-side before the session is valid, single-use expiring reset tokens bound to the user, slow password hashing (bcrypt/argon2), never MD5.
 
 ---
@@ -24,9 +24,9 @@ Authentication vulnerabilities are flaws in how an application checks who a user
 1. Send a login request with an invalid username and note the baseline response (status, length, error text).
 2. Phase 1: try each candidate username with one fixed password. A valid username returns a response that differs from the invalid-user baseline (e.g. `Invalid username or password` without the trailing dot, or a different length).
 3. Phase 2: brute-force the found username's password. Success = HTTP 302 redirect to `/my-account`.
-4. Log in with the cracked credentials and open **My account** to solve the lab.
+4. Log in with the cracked credentials and open **My account**.
 
-**Why it worked:** Valid and invalid usernames return different responses (length/text), which enumerates valid users; the password is then brute-forced (success = redirect to `/my-account`).
+**Why it worked:** Valid and invalid usernames return different responses (length/text), which enumerates valid users. The password is then brute-forced (success = redirect to `/my-account`).
 
 **Code — Python (`Username-enumeration-via-different-responses.py`):**
 
@@ -183,7 +183,7 @@ if __name__ == '__main__':
 
 ![Burp Suite tool](images/01-username-enumeration-different-responses/04-tool.png)
 
-![Lab solved](images/01-username-enumeration-different-responses/05-solved.png)
+![Lab completed](images/01-username-enumeration-different-responses/05-completed.png)
 
 </details>
 
@@ -195,11 +195,11 @@ if __name__ == '__main__':
 **What I did:**
 
 1. Baseline: an invalid username returns `Invalid username or password.` (WITH a trailing dot).
-2. Phase 1: a valid username returns `Invalid username or password` (NO trailing dot) — the subtle difference.
-3. Phase 2: brute-force the password; success = HTTP 301/302 redirect.
+2. Phase 1: a valid username returns `Invalid username or password` (NO trailing dot). That is the subtle difference.
+3. Phase 2: brute-force the password. Success = HTTP 301/302 redirect.
 4. Log in as the victim and open **My account**.
 
-**Why it worked:** The only difference is a trailing dot in the error message — invalid usernames get `Invalid username or password.`, valid ones get `Invalid username or password` without the dot.
+**Why it worked:** The only difference is a trailing dot in the error message. Invalid usernames get `Invalid username or password.`, valid ones get `Invalid username or password` without the dot.
 
 **Code — Python (`Username-enumeration-via-subtly-different-responses.py`):**
 
@@ -455,12 +455,12 @@ if __name__ == '__main__':
 
 **What I did:**
 
-1. The lab blocks your IP after too many failed logins; bypass it by spoofing `X-Forwarded-For` with a new value per request.
+1. The lab blocks your IP after too many failed logins. Bypass it by spoofing `X-Forwarded-For` with a new value per request.
 2. Phase 1: send each username a very long password (~100 chars). If the username exists the server wastes time hashing it, so the response is noticeably slower.
-3. Phase 2: brute-force the slow (valid) username's password; success = HTTP 302.
+3. Phase 2: brute-force the slow (valid) username's password. Success = HTTP 302.
 4. Log in and open **My account**.
 
-**Why it worked:** For an existing user, a long password takes longer to hash, so response time reveals valid usernames; spoofing `X-Forwarded-For` per request bypasses the IP block.
+**Why it worked:** For an existing user, a long password takes longer to hash, so response time reveals valid usernames. Spoofing `X-Forwarded-For` per request bypasses the IP block.
 
 **Code — Python (`Username-enumeration-via-response-timing.py`):**
 
@@ -705,12 +705,12 @@ if __name__ == '__main__':
 
 **What I did:**
 
-1. Three failed logins lock an account; further attempts return `You have made too many incorrect login attempts`, while unknown usernames keep returning the normal error.
+1. Three failed logins lock an account. Further attempts return `You have made too many incorrect login attempts`, while unknown usernames keep returning the normal error.
 2. Phase 1: hammer each candidate username several times in a row. The username whose responses contain the lock message is valid.
 3. Wait for the lock to reset (~1 minute), then brute-force that user's password. A response without an error message (or a 302) is the correct password.
 4. Log in and open **My account**.
 
-**Why it worked:** Only valid accounts return the lock message after repeated failures, so hammering each username reveals which ones exist; after the lock expires, that user's password is brute-forced.
+**Why it worked:** Only valid accounts return the lock message after repeated failures, so hammering each username reveals which ones exist. After the lock expires, that user's password is brute-forced.
 
 **Code — Python (`Username-enumeration-via-account-lock.py`):**
 
@@ -933,7 +933,7 @@ if __name__ == '__main__':
 
 ![Terminal result — valid username via lock message](images/04-username-enumeration-account-lock/02-terminal-result.png)
 
-![Lab solved — account lock](images/04-username-enumeration-account-lock/03-solved.png)
+![account lock](images/04-username-enumeration-account-lock/03-completed.png)
 
 </details>
 
@@ -945,7 +945,7 @@ if __name__ == '__main__':
 **What I did:**
 
 1. Three failed logins in a row block your IP for one minute.
-2. The failed-attempt counter resets every time you log in successfully — so log in with your own account (`wiener:peter`) before each guess against `carlos`.
+2. The failed-attempt counter resets every time you log in successfully. So log in with your own account (`wiener:peter`) before each guess against `carlos`.
 3. Each cycle: POST login as `wiener` (resets counter) then POST login as `carlos` with the next candidate password. A 302 means the password is correct.
 4. Log in as `carlos` and open **My account**.
 
@@ -967,7 +967,7 @@ Lab logic:
 Attack:
     for each candidate password:
         POST /login  username=<self>  password=<self-pass>   # valid -> counter reset
-        POST /login  username=<victim> password=<guess>      # 302 = solved
+        POST /login  username=<victim> password=<guess>      # 302 = success
 
 No hardcoded credentials: self user/pass and victim come from CLI flags.
 Wordlists come from files (default passwords.txt).
@@ -1154,7 +1154,7 @@ if __name__ == '__main__':
 
 ![Terminal — reset counter via own login then guess carlos](images/05-broken-bruteforce-protection-ip-block/02-terminal.png)
 
-![Lab solved — Congratulations](images/05-broken-bruteforce-protection-ip-block/03-solved.png)
+![Congratulations](images/05-broken-bruteforce-protection-ip-block/03-completed.png)
 
 ![My Account — logged in as carlos](images/05-broken-bruteforce-protection-ip-block/04-account.png)
 
@@ -1167,17 +1167,10 @@ if __name__ == '__main__':
 
 **What I did:**
 
-1. Log in with `wiener:peter`. After the first step you land on the 2FA verification page — you are effectively already authenticated.
+1. Log in with `wiener:peter`. After the first step you land on the 2FA verification page. You are effectively already authenticated.
 2. Before entering the 2FA code, browse directly to a logged-in-only page such as `/my-account?id=carlos`. The server does not re-check the second factor, so Carlos's account page loads.
-3. The lab is solved once Carlos's account page is displayed.
 
-**Why it worked:** The session is treated as authenticated after the first factor, and protected pages do not re-check the second factor — browsing directly to `/my-account?id=carlos` works before entering any code.
-
-**Payloads:**
-
-| Step | Input | Output |
-|------|-------|--------|
-| 1 | Browse `/my-account?id=carlos` after first factor | Carlos's account page loads without 2FA |
+**Why it worked:** The session is treated as authenticated after the first factor, and protected pages do not re-check the second factor. Browsing directly to `/my-account?id=carlos` works before entering any code.
 
 **Screenshots:**
 
@@ -1191,9 +1184,9 @@ if __name__ == '__main__':
 
 ![2FA page — enter 4-digit security code](images/06-2fa-simple-bypass/05-code.png)
 
-![2FA page — code entry (not solved)](images/06-2fa-simple-bypass/06-code.png)
+![2FA page — code entry](images/06-2fa-simple-bypass/06-code.png)
 
-![Lab solved — 2FA bypassed](images/06-2fa-simple-bypass/07-solved.png)
+![2FA bypassed](images/06-2fa-simple-bypass/07-completed.png)
 
 </details>
 
@@ -1205,11 +1198,11 @@ if __name__ == '__main__':
 **What I did:**
 
 1. Log in with your own account (`wiener:peter`) and note the `verify` cookie value.
-2. Change the `verify` cookie to `carlos` when submitting the 2FA code — the server trusts the cookie to decide which account to verify.
-3. Brute-force the 4-digit `mfa-code` (0000–9999). A 302 response is the correct code; the script then opens `/my-account?id=carlos` to solve the lab.
-4. Confirm Carlos's account page loads (lab solved).
+2. Change the `verify` cookie to `carlos` when submitting the 2FA code. The server trusts the cookie to decide which account to verify.
+3. Brute-force the 4-digit `mfa-code` (0000–9999). A 302 response is the correct code. The script then opens `/my-account?id=carlos`.
+4. Confirm Carlos's account page loads.
 
-**Why it worked:** The server trusts the client-supplied `verify` cookie to decide which account the MFA code belongs to; setting it to `carlos` lets the attacker brute-force Carlos's 4-digit code.
+**Why it worked:** The server trusts the client-supplied `verify` cookie to decide which account the MFA code belongs to. Setting it to `carlos` lets the attacker brute-force Carlos's 4-digit code.
 
 **Code — Python:**
 
@@ -1334,7 +1327,7 @@ if __name__ == '__main__':
 
 ![Response URL](images/07-2fa-broken-logic/08-response-url.png)
 
-![Lab solved](images/07-2fa-broken-logic/09-solved.png)
+![Lab completed](images/07-2fa-broken-logic/09-completed.png)
 
 </details>
 
@@ -1346,21 +1339,13 @@ if __name__ == '__main__':
 **What I did:**
 
 1. Log in as `wiener:peter` and open **My account**.
-2. Change password — the password change form checks the current password.
+2. Change password. The password change form checks the current password.
 3. Observe that the response differs when the current password is correct vs incorrect (error message oracle).
 4. Brute-force the current password using this oracle.
 5. Once the current password is known, change it to a new value.
-6. Log in with the new password — lab solved.
+6. Log in with the new password.
 
 **Why it worked:** The password-change endpoint leaks whether the current password is correct through a different error message, enabling brute-force of the current password.
-
-**Payloads:**
-
-| Step | Input | Output |
-|------|-------|--------|
-| 1 | POST /my-account/change-password with wrong current-password | Error: incorrect current password |
-| 2 | POST /my-account/change-password with correct current-password | Different error / success |
-| 3 | Set new password | Password changed |
 
 **Screenshots:**
 
@@ -1386,7 +1371,7 @@ if __name__ == '__main__':
 
 ![Login — carlos](images/08-password-brute-force-via-password-change/11-login-carlos.png)
 
-![Lab solved](images/08-password-brute-force-via-password-change/12-solved.png)
+![Lab completed](images/08-password-brute-force-via-password-change/12-completed.png)
 
 </details>
 
@@ -1400,17 +1385,9 @@ if __name__ == '__main__':
 1. Request a password reset for a target user.
 2. Observe that the reset token is predictable or not bound to the user.
 3. Use the token to reset the victim's password.
-4. Log in with the new password — lab solved.
+4. Log in with the new password.
 
 **Why it worked:** The password-reset flow drops token validation or fails to bind the token to the correct user, allowing an attacker to reset another user's password.
-
-**Payloads:**
-
-| Step | Input | Output |
-|------|-------|--------|
-| 1 | `POST /forgot-password` with victim's username | Reset token issued |
-| 2 | `POST /forgot-password` with forged token | Password reset |
-| 3 | Login with new password | Access granted |
 
 **Screenshots:**
 
@@ -1432,7 +1409,7 @@ if __name__ == '__main__':
 
 ![Login — carlos](images/09-password-reset-broken-logic/09-login-carlos.png)
 
-![Lab solved](images/09-password-reset-broken-logic/10-solved.png)
+![Lab completed](images/09-password-reset-broken-logic/10-completed.png)
 
 </details>
 
@@ -1446,17 +1423,9 @@ if __name__ == '__main__':
 1. Request a password reset with a forged `Host` or `X-Forwarded-Host` header pointing to an attacker-controlled domain.
 2. The reset email contains a password-reset link generated from the forged host.
 3. The attacker intercepts the reset token from their server.
-4. Use the token to reset the victim's password — lab solved.
+4. Use the token to reset the victim's password.
 
 **Why it worked:** The application trusts `X-Forwarded-Host` when generating password-reset URLs, allowing the attacker to capture the reset token.
-
-**Payloads:**
-
-| Step | Input | Output |
-|------|-------|--------|
-| 1 | `POST /forgot-password` with `X-Forwarded-Host: attacker.com` | Reset email sent to attacker-controlled link |
-| 2 | Attacker captures reset token from their server | Token obtained |
-| 3 | Use token to reset victim's password | Password reset |
 
 **Screenshots:**
 
@@ -1482,7 +1451,7 @@ if __name__ == '__main__':
 
 ![Login — carlos](images/10-password-reset-poisoning-via-middleware/11-login-carlos.png)
 
-![Lab solved](images/10-password-reset-poisoning-via-middleware/12-solved.png)
+![Lab completed](images/10-password-reset-poisoning-via-middleware/12-completed.png)
 
 </details>
 
@@ -1497,17 +1466,9 @@ if __name__ == '__main__':
 2. Decode the cookie: `base64(username:md5(password))`.
 3. The cookie uses MD5, which is fast and crackable offline.
 4. Brute-force the password by computing `base64(username:md5(candidate))` and comparing to the observed cookie.
-5. Once the password is cracked, log in normally — lab solved.
+5. Once the password is cracked, log in normally.
 
-**Why it worked:** The `stay-logged-in` cookie = `base64(username:md5(password))` — MD5 is fast to brute-force, and the cookie structure leaks the hashing scheme.
-
-**Payloads:**
-
-| Step | Input | Output |
-|------|-------|--------|
-| 1 | Cookie: `stay-logged-in=base64(administrator:md5(password))` | Cookie structure revealed |
-| 2 | `md5(candidate)` brute-force | Password cracked |
-| 3 | Login with cracked password | Access granted |
+**Why it worked:** The `stay-logged-in` cookie = `base64(username:md5(password))`. MD5 is fast to brute-force, and the cookie structure leaks the hashing scheme.
 
 **Screenshots:**
 
@@ -1519,7 +1480,7 @@ if __name__ == '__main__':
 
 ![Found password](images/11-bruteforcing-stay-logged-in-cookie/04-found-password.png)
 
-![Lab solved](images/11-bruteforcing-stay-logged-in-cookie/05-solved.png)
+![Lab completed](images/11-bruteforcing-stay-logged-in-cookie/05-completed.png)
 
 </details>
 
@@ -1532,17 +1493,10 @@ if __name__ == '__main__':
 
 1. Obtain password hashes from the server (e.g. from a database dump or backup file).
 2. The hashes use a weak algorithm (MD5/SHA1) or no salt.
-3. Crack the hashes offline using a wordlist (e.g. rockyou) with hashcat/John the Ripper.
-4. Log in with the cracked credentials — lab solved.
+3. Crack offline with `hashcat -m 0 -a 0 hashes.txt wordlist.txt` using a wordlist (e.g. rockyou).
+4. Log in with the cracked credentials.
 
 **Why it worked:** Weak or unsalted hashes can be cracked offline at high speed once obtained.
-
-**Payloads:**
-
-| Step | Input | Output |
-|------|-------|--------|
-| 1 | `hashcat -m 0 -a 0 hashes.txt wordlist.txt` | MD5 hashes cracked |
-| 2 | Login with cracked credentials | Access granted |
 
 **Screenshots:**
 
@@ -1581,7 +1535,7 @@ if __name__ == '__main__':
 <details>
 <summary>13. Broken brute-force protection, multiple credentials per request</summary>
 
-Status: Todo — not solved yet.
+Status: Todo (not done yet).
 
 Screenshots: none yet.
 
@@ -1592,7 +1546,7 @@ Screenshots: none yet.
 <details>
 <summary>14. 2FA bypass using a brute-force attack</summary>
 
-Status: Todo — not solved yet.
+Status: Todo (not done yet).
 
 Screenshots: none yet.
 
