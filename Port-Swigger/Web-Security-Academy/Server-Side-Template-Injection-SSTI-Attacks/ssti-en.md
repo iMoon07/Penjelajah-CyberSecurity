@@ -6,17 +6,13 @@
 
 ## Concept
 
-Server-side template injection (SSTI) occurs when an application places user input directly into a server-side template instead of passing it as data. The input becomes part of the template itself. An attacker can therefore inject template syntax that the engine evaluates. This can disclose information, reach objects the application never intended to expose, or, in serious cases, execute arbitrary code on the server.
+Inside the server sits a small interpreter whose whole job is waiting for `{{ ... }}` and obeying whatever it finds between the braces. Under normal rules your input is a guest: the engine prints it onto the page and moves on. SSTI is your input climbing into the interpreter's chair — printed not *onto* the page but into the machinery that builds it. `{{7*7}}` coming back as `49` is that machinery coughing up arithmetic it should never have been asked to do with your words.
 
-- **What it is / detection:** SSTI = user input concatenated into a template instead of bound as a variable. Probe with `{{7*7}}` or `${7*7}` and check whether `49` is reflected instead of the raw expression.
-- **Plaintext context:** user input is inserted directly into the template text (e.g. a greeting or thank-you message), so injected expressions are evaluated as-is.
-- **Code context:** user input is already inside an existing template expression (e.g. `{{name}}`), so the payload must close that context first (`}}` / `}`) before injecting new logic.
-- **Identifying the engine:** each engine has different syntax. Jinja2/Twig use `{{}}`, Freemarker uses `${}`, and ERB uses `<%= %>`. Error messages, probing, and the engine's own documentation are used to fingerprint it before exploiting.
-- **Exploiting unknown languages:** when the engine is not named, its documentation reveals the functions and objects it exposes. Those are chained to climb from the template to sensitive data.
-- **User-supplied objects:** if the application renders a user-supplied object (e.g. parsed from JSON), the template can be tricked into disclosing properties of that object which were never meant to be shown.
-- **Sandbox escape:** restricted templates block the direct route to dangerous attributes/functions, but alternate ways to reach the same objects bypass the filter.
-- **Custom exploit:** sometimes the intended function simply is not available in the template. A custom chain through allowed objects has to be built to reach it.
-- **Prevention:** pass user input as data variables, never concatenate it into templates. Separate logic from presentation, sandbox the engine, and run with least privilege. Input filtering alone is not protection.
+- Each engine speaks its own dialect — Jinja2/Twig `{{ }}`, Freemarker `${ }`, ERB `<%= %>` — so the game opens with fingerprinting: probes, syntax quirks, and errors give the engine away.
+- Already inside an expression (`{{name}}`)? Shut that context first (`}}` / `}`) and write your own.
+- From template expressions the path climbs through whatever the engine exposes — configured objects, helpers, classes — until it reaches data, or in the bad cases, the operating system itself.
+- Sandboxes and filters mostly guard the front door. The same objects are usually reachable through a side window, because a restricted template still runs on an unrestricted machine.
+- **Fix:** input travels as data variables and is never pasted into template text. Once text and data share one channel, the interpreter cannot tell them apart either.
 
 ---
 

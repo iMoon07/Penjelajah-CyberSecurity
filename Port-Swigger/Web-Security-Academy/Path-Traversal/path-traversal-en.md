@@ -6,15 +6,14 @@
 
 ## Concept
 
-Path traversal (also called directory traversal) is a vulnerability that occurs when an application uses user-supplied input as a file path without properly checking it. By adding `../` sequences, an attacker can move out of the intended folder and read arbitrary files on the server, such as `/etc/passwd`, application code, or credentials.
+Somewhere in the app, a filename from your request is handed to the operating system with an unspoken instruction: open this. The app imagines you said `cat.jpg` from the images folder. `../` edits the note mid-handoff — each one climbs a floor of the directory tree, `../../../etc/passwd` plants you at the root with the keys to the password file, source code, and configuration all within reach.
 
-- **Basic traversal:** no check on the filename, so `filename=../../../etc/passwd` steps up to the filesystem root and reads the target file (`..\` on Windows).
-- **Absolute path bypass:** traversal sequences are blocked, but the filename is treated as relative to a default working directory, so `filename=/etc/passwd` still works.
-- **Non-recursive stripping:** `../` is removed once, so nested sequences such as `....//` collapse back into `../` after stripping.
-- **Superfluous URL-decode:** input is checked first and URL-decoded afterwards, so double-encoding (`%252e%252e%252f`) only becomes `../` after the check.
-- **Start-of-path validation:** the path must start with the expected folder, so the payload keeps that prefix and adds traversal after it (`/var/www/images/../../../etc/passwd`).
-- **Extension validation (null byte):** the filename must end with an expected extension, so `%00` terminates the path early (`../../../etc/passwd%00.png`).
-- **Prevention:** avoid passing user input to filesystem APIs. If unavoidable, validate against an allowlist and verify the canonicalized path still starts with the base directory.
+- **Basic traversal** needs no cleverness at all where the filename is used raw: `filename=../../../etc/passwd` (Windows speaks `..\`).
+- **Absolute path** skips the stairs entirely. Block `../` all you like — if your input is taken as the full path, `/etc/passwd` needs no traversal sequences whatsoever.
+- **Strip-once filters** remove `../` a single time, so `....//` collapses into a fresh `../` in the rubble — the filter digs the hole it was trying to fill.
+- **Decode-after-check** is a race the filter loses on the second pass: double-encoded `%252e%252e%252f` only becomes `../` once decoding happens behind the check's back.
+- Prefix checks (the path must start with the images folder) and extension checks fall to the same family of tricks: begin with the demanded prefix and climb afterwards, or end the string early with a null byte (`%00`) so the required extension never gets its say.
+- **Fix:** keep user input out of filesystem calls where possible; where it must go in, canonicalize the final path and prove it still lives inside the folder it was allowed to live in.
 
 ---
 

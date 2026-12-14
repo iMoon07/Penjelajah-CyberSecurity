@@ -6,16 +6,13 @@
 
 ## Concept
 
-SQL injection (SQLi) is a vulnerability that occurs when an application places user input directly into a SQL query. Because the input becomes part of the query, an attacker can change what the query does. For example, an attacker can bypass a filter, read data from other tables, or, in serious cases, modify or delete database data.
+Think of the SQL query as a sentence the app is writing, with a blank in the middle shaped exactly like your input. Hand it plain text and the blank fills quietly. Hand it a sentence of your own — starting with `'` to slam the string shut — and the database simply keeps reading, now in your voice. It never asks which words were the app's and which were yours. That one confusion is the whole bug.
 
-- **What it is / detection:** SQLi = user input concatenated into a query instead of bound as data. Probe with `'` (syntax error), `--` (comment out the rest), and `1=0` vs `1=1` (result flips).
-- **UNION-based (visible):** append `UNION SELECT` to pull another table's rows into the page. Recon first: column count with `ORDER BY n`, then which column displays text.
-- **Blind — conditional responses:** no data returned. A true/false condition changes page content (e.g. "Welcome back" appears/disappears). This is a boolean oracle. Extract length, then characters.
-- **Blind — conditional errors:** page content is identical either way, but a forced error (`1/0`) makes true → `500`, false → `200`. This is a status-code oracle.
-- **Visible error-based:** the error message itself echoes the value (`CAST(... AS int)` fails and prints it). Data leaks in error text, not just status code.
-- **Blind — time delays:** content and status code are identical. A true condition triggers `pg_sleep`, false does not. The oracle is elapsed time.
-- **Blind — out-of-band:** no visible difference at all. The payload forces a DNS/HTTP lookup to an attacker server (Burp Collaborator).
-- **Prevention:** parameterized queries / prepared statements everywhere. Least-privilege DB account. Input filtering alone is not protection.
+- **`'` is the breakout.** An error, a wrecked page, or results that suddenly change shape — the string is open and you are in the grammar.
+- **`--` cuts the rest of the sentence off.** Whatever conditions trailed behind your input — `AND released = 1`, a password check — fall away, and hidden rows stand in the light.
+- **UNION borrows the app's mouth.** `ORDER BY n` counts the columns the sentence expects; `UNION SELECT` then makes the page speak rows from tables it never intended to show you.
+- **Blind means the page keeps a straight face.** Nothing comes back, yet the content, the status code, a forced error, or the clock (`pg_sleep`) still answers yes/no. Length first, then one character at a time.
+- **Parameterized queries** rewrite the sentence so your words can never leave their quotes — the pattern stops being grammar and becomes data again.
 
 ---
 

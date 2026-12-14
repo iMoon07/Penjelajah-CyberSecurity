@@ -6,12 +6,12 @@
 
 ## Concept
 
-NoSQL injection is a vulnerability that occurs when an application places user input into a NoSQL query, such as MongoDB, without proper handling. It can also accept JSON objects where a plain value was expected. An attacker can break out of the query string or inject query operators to read data the application was not supposed to show.
+In SQL's world a query is a sentence you break out of. In MongoDB's world a query is a shape — an object with keys and operators nestled inside it. Apps that pour request data straight into that shape are not handing you a string with a hole in it; they are handing you the mold itself, and the database obligingly obeys whatever structure you pour in.
 
-- **Syntax injection:** a `'` breaks out of the MongoDB query string. URL-encode `+` as `%2b` so it is not turned into a space. Boolean tests with `&&`/`||` confirm the injection.
-- **Operator injection:** JSON bodies accept operators such as `$ne`, `$regex`, and `$where` where scalar values are expected.
-- **Extraction:** boolean oracle (length, then character-by-character) for syntax injection.`$regex` anchors or `$where` field enumeration for operator injection.
-- **Prevention:** parameterized/typed queries, reject operator objects in user input, schema validation. Never build queries by string concatenation.
+- **Syntax injection** is the SQLi cousin: a `'` slips out of the query string, `+` rides along encoded as `%2b` so it is not swallowed as a space, and boolean probes (`&&` / `||`) confirm something is listening.
+- **Operator injection** skips the breakout entirely. Where the app expects a plain value, JSON lets you offer an instruction instead — `{"$ne": null}` does not compare the password, it declares "anything but empty," and login checks built on equality quietly dissolve.
+- **Extraction** follows the same patient rhythm as blind SQLi anywhere: fence the length in first, then walk the password one character at a time, by boolean oracle, `$regex` anchors, or `$where` comparisons.
+- **Fix:** typed, parameterized queries; operator objects refused at the border; schema validation on everything the user sends. String-built queries are an engraved invitation.
 
 ---
 

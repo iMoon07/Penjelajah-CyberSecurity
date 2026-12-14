@@ -6,14 +6,14 @@
 
 ## Concept
 
-A file upload vulnerability occurs when an application lets users upload files without properly checking the file name, type, location, or contents. If an attacker can upload a script file into a folder that the server executes, that file runs on the server and gives the attacker remote code execution.
+An upload feature is the server accepting a parcel from a stranger and shelving it inside the building. The parcel itself is harmless — the danger is what the building does with the shelf afterwards. If that shelf sits in a neighborhood the web server executes from, the parcel stops being stored and starts being staff. A web shell is simply a parcel that brings its own instructions for the building's machinery.
 
-- **No validation:** a web shell (`.php`) uploaded as-is is stored in a web-accessible folder and executed when requested.
-- **Content-Type checks:** the mime type comes from the request header, which the client controls, so it can be spoofed to look like an image.
-- **Path traversal:** `../` in the uploaded file name changes where the file is saved.
-- **Extension blacklists:** a custom `.htaccess` handler mapping, double extensions, or null-byte truncation of the file name can still land an executable file.
-- **Content checks:** a polyglot file that is both a valid image and valid PHP passes content validation and still executes.
-- **Prevention:** validate the extension, mime type, and file contents. Store uploads outside the web root under random names. Serve files as downloads and never execute user-uploaded files.
+- **No validation** is the open gate: a `.php` shell is shelved in a web-accessible folder exactly as delivered, and requesting it runs it on the spot.
+- **Content-Type checks** ask the parcel to describe itself — and the description travels in a header the sender writes. Spoof "image" and the PHP inside sails through wearing the costume.
+- **Path traversal in the filename** moves the shelf: `../` in the name relocates the saved file somewhere the app never intended, possibly somewhere executable.
+- **Extension blacklists** guard the filename's ending, so the ending is attacked from every side — a custom `.htaccess` that re-teaches the server which files are code, double extensions, a null byte that truncates the name before the check sees the real ending.
+- **Content checks** read the parcel's opening bytes; a polyglot that is honestly a valid image and honestly valid PHP passes inspection with both faces showing.
+- **Fix:** validate extension, mime type, and contents; shelve uploads outside the web root under random names; serve them as downloads. The rule underneath all of it: never execute what a stranger uploaded.
 
 ---
 

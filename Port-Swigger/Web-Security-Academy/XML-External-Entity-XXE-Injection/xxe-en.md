@@ -6,19 +6,14 @@
 
 ## Concept
 
-XML external entity (XXE) injection occurs when an application parses XML supplied by the user and its parser resolves external entities and DTDs defined in that XML, instead of treating the input as literal text. Because the parser fetches and expands what the attacker declares, this can disclose local files, make the server request internal systems, or exfiltrate data to an attacker-controlled server — visibly, blindly through out-of-band lookups, or blindly through error messages.
+An XML parser is a librarian who fetches without asking questions. A document may declare entities — named shortcuts the parser expands in place — and a `SYSTEM` entity can point at a file on disk or at a URL anywhere. Feed the app attacker-written XML with that machinery switched on, and the librarian fetches `/etc/passwd` and reads it aloud into the page, or knocks politely on an internal service only the server can reach.
 
-- **What it is / detection:** XXE = user-supplied XML parsed with DTD and external entity resolution enabled. Probe with `<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><foo>&xxe;</foo>` and check whether the file contents are returned instead of the raw entity reference.
-- **External entity file retrieval:** an external general entity (`<!ENTITY xxe SYSTEM "file:///etc/passwd">`) is replaced by the referenced local file's contents when `&xxe;` is used in the document, disclosing files in the response.
-- **XXE to SSRF:** the `SYSTEM` identifier does not have to be a local file. Pointing it at an `http://` URL (internal host, cloud metadata endpoint) makes the server itself issue the request, reaching systems that are not directly accessible.
-- **Blind XXE (out-of-band):** nothing is reflected back, so the proof is a side effect — the payload forces a DNS/HTTP lookup to an attacker-controlled server (e.g. Burp Collaborator), showing the parser resolved the external entity.
-- **XML parameter entity attacks:** parameter entities (`% name;`) operate inside the DTD itself instead of in document content. They redefine other entities and are what make blind exfiltration constructible, since they cannot be used the same way inside the internal DTD subset.
-- **Data exfiltration through malicious external DTD:** the payload loads an attacker-hosted external DTD which reads a local file into a parameter entity and embeds it in a `SYSTEM` URL pointing back to the attacker's server, so the file content leaves inside that request.
-- **Blind XXE data retrieval through error messages:** file contents are forced into a deliberately failing entity definition (e.g. an entity whose `SYSTEM` path contains the `file` entity). The parser error then echoes the contents — the error message is the exfiltration channel when nothing else is reflected.
-- **XInclude file retrieval:** `<?xml version="1.0"?><xi:include parse="text" href="file:///etc/passwd" xmlns:xi="http://www.w3.org/2001/XInclude"/>` includes an external file with no `DOCTYPE` at all, in parsers that support XInclude processing.
-- **XXE through image file upload:** SVG images are XML. A malicious SVG uploaded as an image (avatar, thumbnail) is parsed by the server, so `DOCTYPE` entities inside the SVG can read local files or trigger SSRF when the image is processed.
-- **Local DTD reuse:** when external DTDs are blocked, an existing DTD already present on the server's filesystem is referenced instead, and one of its parameter entities is redefined locally to turn that trusted local DTD into a file-disclosure, error-based, or out-of-band chain.
-- **Prevention:** disable DTD declarations and external entities, parameter entities, and XInclude in the parser configuration (e.g. lxml with `resolve_entities=False` and `no_network=True`, Java parsers with DOCTYPE disallowed or external access protocols empty). Never parse untrusted XML with a resolving parser, and run with least privilege. Input filtering alone is not protection.
+- **The tell:** `<!ENTITY xxe SYSTEM "file:///etc/passwd">` plus `&xxe;` in the body. The file's contents in the response mean your declaration was obeyed.
+- Point `SYSTEM` at `http://` instead of a file and XXE quietly becomes SSRF — the server makes the request, from inside its own trusted network.
+- **Blind XXE:** nothing reflects back, so the proof is a side effect — a DNS or HTTP lookup landing on your server, or file contents forced into a parser error that echoes them.
+- Parameter entities (`% ...;`) work inside the DTD itself, rewriting other entities from within. They are the machinery that makes blind exfiltration constructible, including loading a malicious external DTD you host.
+- The family widens: `xi:include` keeps files flowing with no `DOCTYPE` at all, SVG uploads are XML wearing an image costume, and a DTD already sitting on the server can be borrowed and bent to local purposes.
+- **Fix:** switch off DTDs, external entities, and XInclude in the parser. A parser that resolves what the document declares will always work for whoever wrote the document.
 
 ---
 

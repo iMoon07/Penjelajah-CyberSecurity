@@ -6,13 +6,13 @@
 
 ## Concept
 
-OS command injection is a vulnerability that occurs when an application places user input directly into a system shell command. Because the input becomes part of the command, an attacker can run additional commands on the server. For example, an attacker can read files, learn the current user, or delay the response to confirm execution when no output is returned.
+Behind the innocent stock checker, a shell prompt is patiently waiting. The app types its command, staples your input into the middle of the line, and presses enter. Here is the part that matters: the shell reads the entire line the same way, instruction after instruction, and cannot tell the app's words from yours. `|whoami` is not data anymore — it is the next sentence, spoken in the server's own voice with the server's own privileges.
 
-- **Visible (output returned):** a separator such as `|` runs a second command and its output appears in the response (e.g. `|cat /etc/passwd`, `|whoami`).
-- **Blind — time delays:** no output is returned, so `sleep 10` after `||` proves execution through response time.
-- **Blind — output redirection:** command output is written with `>` into a web-accessible folder, then read back through the normal file endpoint.
-- **Blind — out-of-band:** the command sends data to an attacker-controlled server (Burp Collaborator) because nothing else is visible (labs 0.4–0.5).
-- **Prevention:** do not pass user input to shell commands. Use APIs that do not invoke a shell, validate input strictly, and run the application with least privilege.
+- **Visible injection** is the loud case: `|cat /etc/passwd` runs, and its output flows straight back into the page like it belonged there.
+- **Blind by time** listens instead of looking. Nothing returns, but `||sleep 10||` makes the page wait ten seconds — a stopwatch becomes the oracle that confirms your command ran.
+- **Blind by redirect** writes the answer somewhere readable: `whoami>/var/www/images/imoon07.txt` leaves the output in a file the web server will happily hand back through the normal image endpoint.
+- **Blind out-of-band** has the command phone home to a server you control, because silence on the page is the only thing left to break.
+- **Fix:** never let user input anywhere near a shell command line. Call APIs that don't spawn a shell, validate what must pass, and run everything with the least privilege going.
 
 ---
 

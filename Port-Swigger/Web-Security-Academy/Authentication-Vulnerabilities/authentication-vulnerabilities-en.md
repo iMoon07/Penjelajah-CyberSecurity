@@ -6,13 +6,15 @@
 
 ## Concept
 
-Authentication vulnerabilities are flaws in how an application checks who a user is during login, password reset, and multi-factor verification. Weak error messages, timing differences, broken rate limiting, and insecure cookies or reset tokens let an attacker learn valid usernames and passwords, or bypass the second factor.
+Login is a small theatre of checks — name, password, a second factor, a cookie that remembers you afterwards — and every actor in it whispers. A different error for a wrong password than for a wrong username whispers that the name exists. 
 
-- **Username enumeration** needs just one oracle: a different error message, a missing trailing dot, slower timing, or an account-lock message. Once a valid username is known, phase 2 is plain password brute-forcing (success = 302 to `/my-account`).
-- **Broken brute-force protection:** counters that reset on any successful login, IP blocks bypassed by spoofing `X-Forwarded-For`, and password-change forms that leak "current password correct" via a different error.
-- **2FA flaws:** session effectively authenticated before the second factor. Or the `verify` cookie decides which account the code is checked against.
-- **Persistent cookies / reset flaws:** `stay-logged-in` = `base64(username:md5(password))` is crackable. Reset flows that drop token validation or trust `X-Forwarded-Host` let an attacker take over the account.
-- **Prevention:** identical responses and timing for valid/invalid users, per-account + per-IP rate limiting with backoff, MFA enforced server-side before the session is valid, single-use expiring reset tokens bound to the user, slow password hashing (bcrypt/argon2), never MD5.
+A slower response whispers it too. A reset token that never expires, a counter that forgives attempts, a second factor checked after the session already counts as logged in — none of these are dramatic on their own. Authentication bugs are loose threads, and pulling one unravels the identity the whole app was built on.
+
+- **Username enumeration** needs just one whisper: error text, a vanishing trailing dot, timing, a lockout message. Once a valid name is known, the rest is patient password brute-forcing — watch for the `302` that lands on `/my-account`.
+- **Brute-force protection with holes:** attempt counters that reset whenever anybody logs in successfully, IP blocks placated by a spoofed `X-Forwarded-For`, change-password forms that announce "current password correct" in a differently-shaped error.
+- **2FA that arrives late:** the session already counts as authenticated before the second factor finishes, or a `verify` cookie quietly decides which account the code should be checked against — so the code is guarding the wrong door.
+- **Cookies and reset flows:** `stay-logged-in` built as `base64(username:md5(password))` is a credential an attacker can crack offline at leisure; reset flows that skip token validation or trust `X-Forwarded-Host` deliver the reset link to the attacker's inbox.
+- **Fix:** answers that reveal nothing — same words, same timing, valid or not; rate limits per account and per IP; a second factor enforced server-side before the session means anything; reset tokens single-use, expiring, and bound to the account.
 
 ---
 

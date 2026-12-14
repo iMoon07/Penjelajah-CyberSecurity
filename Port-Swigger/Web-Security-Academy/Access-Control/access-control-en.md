@@ -6,11 +6,11 @@
 
 ## Concept
 
-Access control is the set of checks that decides which actions each user is allowed to perform and which data each user may access. When these checks are missing, inconsistent, or based on values the client controls, a low-privilege user can reach administrative functions or other users' data.
+Every protected page stands behind a door, and access control is the bouncer working each one, checking a mental list: is *this* user allowed to do *this*, right now? The bug is never that the bouncer is malicious. It is that the bouncer is missing at the back door, or checking a list the visitor handed over, or stationed only at the entrance while a side staircase — one step of a multi-step flow — waves everyone through unchecked.
 
-- **Vertical** access control separates roles (user vs admin). **Horizontal** separates peer users. Context-dependent checks depend on state (e.g. Referer, previous step).
-- Broken patterns in this topic: unprotected admin functionality, role/user controlled by request parameters, URL/method/Referer mismatches, IDOR with direct object references, and missing checks on one step of a multi-step process.
-- **Prevention:** enforce authorization server-side on every request and every step, deny by default, least-privilege RBAC. Unpredictable IDs are not a substitute for authorization checks.
+- **Vertical** access control separates the roles (user from admin); **horizontal** separates peers from each other's data. Context-dependent checks lean on state besides identity — a Referer, a previous step — and state can be borrowed.
+- The classic holes all rhyme: admin functionality standing with no bouncer at all; role or user ID taken from a request parameter, so the visitor simply announces who they are; IDOR, where swapping an object ID walks you into someone else's files; and the forgotten check at step three of four.
+- **Fix:** the bouncer works server-side, on every request and every step, refusing by default. Hiding behind unpredictable IDs only hopes nobody guesses — a check hopes for nothing.
 
 ---
 

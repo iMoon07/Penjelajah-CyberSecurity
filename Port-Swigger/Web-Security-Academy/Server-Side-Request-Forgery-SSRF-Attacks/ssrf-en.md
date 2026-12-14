@@ -6,14 +6,13 @@
 
 ## Concept
 
-Server-side request forgery (SSRF) is a vulnerability that occurs when an application fetches a URL supplied by the user. Because the request is made by the server itself, an attacker can reach internal services that trust requests from the server's own network, including its localhost, which a browser normally cannot reach.
+Your browser lives outside the building, beyond the firewall, knocking on the front door. SSRF is what happens when the server itself agrees to go fetch a URL you hand it — an image import, a webhook test, a link preview. That request is born inside the building, next door to localhost and the cloud metadata endpoint. Addresses your browser cannot even pronounce suddenly become the server's neighbors, and it knocks for you.
 
-- **Basic SSRF:** the fetched host and path are fully attacker-controlled (e.g. `http://localhost/admin`), reaching loopback-only functions.
-- **SSRF against internal networks:** the server can be made to scan private ranges (e.g. `192.168.0.0/24`) and reach other back-end systems from its trusted position.
-- **Blacklist filters:** blocked strings such as `localhost` or `/admin` can be bypassed when the filter and the fetcher interpret the URL differently. For example, double URL-encoding is decoded twice by the back-end.
-- **Bypass via open redirection:** an allowed host that redirects to an internal address passes the initial check. This is the remaining lab (todo).
-- **Blind SSRF:** the response is not returned to the attacker. Only an out-of-band interaction (e.g. Burp Collaborator) reveals the request. This is the remaining lab (todo).
-- **Prevention:** allowlist permitted hosts and schemes, never rely on a blacklist. Block loopback, private, and link-local addresses at request time, re-validate redirects, and protect cloud metadata endpoints (e.g. IMDSv2).
+- **Basic SSRF** is the front-row seat: host and path entirely yours, `http://localhost/admin` and you are speaking to services that only ever expected the server itself.
+- Widen the target and the server becomes your eyes inside the walls, answering questions about private ranges like `192.168.0.0/24` and back-end systems that trust whoever calls from within.
+- Blacklists rarely survive contact with a second reader. Double URL-encoding gets decoded again by the fetcher after the filter has looked away; a whitelisted host that cheerfully redirects inward passes the entrance check and delivers you to the interior anyway.
+- **Blind SSRF** leaves no response to read — only the knock itself, caught out-of-band on a server you control.
+- **Fix:** allowlist what the server may fetch, refuse loopback/private/link-local targets at request time, and re-check every redirect like a new request. A blacklist is a list of yesterday's tricks.
 
 ---
 
