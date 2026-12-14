@@ -1,4 +1,4 @@
-# Cara Setup Burpsuite Community di Browser
+# Cara Setup Burpsuite Community di Firefox
 
 [🇬🇧 Read in English](Setup-Burpsuite-Community-en.md)
 

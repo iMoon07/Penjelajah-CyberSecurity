@@ -1,4 +1,4 @@
-# How to Setup Burpsuite Community in Browser
+# How to Setup Burpsuite Community in Firefox
 
 [🇮🇩 Read in Bahasa Indonesia](Setup-Burpsuite-Community-id.md)
 
