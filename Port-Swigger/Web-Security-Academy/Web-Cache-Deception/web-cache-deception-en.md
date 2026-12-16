@@ -163,9 +163,76 @@ for karakter in open("delimiters.txt").read().splitlines():
 <details>
 <summary>4. Cache server normalization</summary>
 
-Status: Todo (not done yet).
+**What i did**:
 
-Screenshots: none yet.
+1. **Baseline.** Logged in as `wiener`; `/my-account` shows my own API key — the page content is per-session.
+2. **Static cache behavior.** `/resources/labheader/css/academyLabHeader.css` returns `200` and is cacheable (`Cache-Control: max-age=30`, `X-Cache: miss`). Under `/resources/`, the front cache treats responses as static.
+3. **Delimiter + traversal probe.** Tested `/my-account<D>/../resources` for every character in `delimiters.txt`. `#`, `?`, `%23` (`#` encoded), and `%3F` (`?` encoded) all returned `200` with `Cache-Control: max-age=30` and `X-Cache: miss` — the origin ignores everything after the fragment/query delimiter and resolves `/my-account`, while the cache stores the response under the raw URL. Everything else was `404`.
+4. **Session removed.** Cleared the session cookie in mitmproxy's Edit Cookies, then re-requested `/my-account%23/../resources` — now `302` to `/login`, still cacheable (`X-Cache: miss`). Proof the origin normalizes the fragment away (`/my-account`) and the account handler answers, while the cache still files the response under the raw mangled URL.
+5. **Poison.** The exploit server body contains a redirect script to `/my-account%23/../resources`. Delivered to victim `carlos`; the victim's authenticated response is cached under that URL (`X-Cache: miss`). The access log confirms the victim visit.
+6. **Retrieve.** Requesting `/my-account%23/../resources` again with no session returns `200` from cache (`X-Cache: hit`) with carlos's page and API key in the body. Submit that key.
+
+**Payload**: `/my-account%23/../resources` (decodes to `/my-account#/../resources`).
+
+**Why it worked**: the cache and origin normalize differently — the origin strips the `#` fragment before routing, landing on `/my-account` and serving personalized content, while the cache keys on the raw URL which includes the fragment and looks like a `/my-account`-prefixed page. Storing a per-session response under a publicly reachable raw URL turns wiener's (then carlos's) private page into a publicly cached asset.
+
+**Screenshots:**
+
+![Login — wiener](images/04-cache-server-normalization/01-login-wiener-form.png)
+
+![Baseline — wiener's own API key on /my-account](images/04-cache-server-normalization/02-baseline-wiener-api-key.png)
+
+![Static request — GET /resources/labheader/css/academyLabHeader.css returns 200](images/04-cache-server-normalization/03-flow-resources-header-css-200.png)
+
+![Static response — cacheable (max-age=30, X-Cache: miss)](images/04-cache-server-normalization/04-flow-response-cacheable-miss.png)
+
+![Delimiter probe request — /my-account#/../resources returns 200](images/04-cache-server-normalization/05-delimiter-hash-request-my-account-hash-resources.png)
+
+![Delimiter probe response — cacheable (max-age=30, X-Cache: miss)](images/04-cache-server-normalization/06-delimiter-hash-response-cacheable-miss.png)
+
+![Delimiter probe — /my-account?/../resources returns 200](images/04-cache-server-normalization/07-delimiter-question-mark-request-my-account-question-resources.png)
+
+![Delimiter probe response — ? variant](images/04-cache-server-normalization/08-delimiter-question-mark-response.png)
+
+![Encoded delimiter — /my-account%23/../resources returns 200](images/04-cache-server-normalization/09-delimiter-hash-encoded-request-my-account-23-resources.png)
+
+![Encoded delimiter — /my-account%3F/../resources returns 200](images/04-cache-server-normalization/10-delimiter-question-mark-encoded-request-my-account-3f-resources.png)
+
+![Encoded delimiter response — %3F variant](images/04-cache-server-normalization/11-delimiter-question-mark-encoded-response.png)
+
+![Repeater — /my-account%23/../resources with Set-Cookie header](images/04-cache-server-normalization/12-repeater-my-account-23-resources-set-cookie.png)
+
+![Terminal — urllib.parse.unquote of %23%2f%2e%2e%2fresources](images/04-cache-server-normalization/13-terminal-decode-23-resources.png)
+
+![Session cleared — /my-account%23/../resources returns 302 to /login](images/04-cache-server-normalization/14-delimiter-hash-encoded-response-302-login.png)
+
+![Session cleared response — 302 headers (X-Cache: miss)](images/04-cache-server-normalization/15-delimiter-hash-encoded-response-302-headers.png)
+
+![Exploit server body — redirect script to /my-account%23/../resources](images/04-cache-server-normalization/16-exploit-server-body-script-redirect.png)
+
+![Wiener's API key again before poisoning](images/04-cache-server-normalization/17-baseline-wiener-api-key-2.png)
+
+![Terminal — unquote command output](images/04-cache-server-normalization/18-terminal-unquote-command.png)
+
+![Exploit delivered — victim request /my-account%23/../resources returns 200](images/04-cache-server-normalization/19-exploit-delivery-request-my-account-23-resources-200.png)
+
+![Exploit delivery response — cacheable, X-Cache: miss](images/04-cache-server-normalization/20-exploit-delivery-response-cacheable-miss.png)
+
+![Exploit delivery response body — wiener's page, LAB: Not solved yet](images/04-cache-server-normalization/21-exploit-delivery-response-body-wiener-not-solved.png)
+
+![Exploit delivery flow overview in mitmproxy](images/04-cache-server-normalization/22-exploit-delivery-flow-overview.png)
+
+![Exploit server view — blank after delivery](images/04-cache-server-normalization/23-blank-exploit-server-view.png)
+
+![Unauthenticated request — /my-account%23/../resources (302 to /login, no session cookie)](images/04-cache-server-normalization/24-unauthenticated-request-302-login.png)
+
+![Unauthenticated response — 302 headers (X-Cache: miss)](images/04-cache-server-normalization/25-unauthenticated-response-302-headers.png)
+
+![Leaked — carlos's username and API key retrieved from cache](images/04-cache-server-normalization/26-retrieved-carlos-api-key-leaked.png)
+
+![Access log — attacker + victim visits (IPs censored)](images/04-cache-server-normalization/27-access-log-victim-and-attacker.png)
+
+![Terminal — identify-path-delimiters.py output (# and ? return 200)](images/04-cache-server-normalization/28-terminal-identify-path-delimiters-output.png)
 
 </details>
 
