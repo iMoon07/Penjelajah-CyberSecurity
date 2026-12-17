@@ -108,6 +108,9 @@ FFOH6vezal1FjITrBTREj6zuRo4hYQ9)
 
 The secret `FFOH6vezal1FjITrBTREj6zuRo4hYQ9)` is submitted to solve the lab.
 
+
+
+Root cause: Avatar upload saves files without restricting file type; an uploaded PHP web shell is executed directly by the server.
 </details>
 
 ---
@@ -215,6 +218,9 @@ Content-Length: 32
 
 The secret `4QVSVDyOngjuvryuLYKDyzpv9akSi9yg` is submitted to solve the lab.
 
+
+
+Root cause: File type validated by the Content-Type header only, which is easily spoofed by the client.
 </details>
 
 ---
@@ -391,6 +397,9 @@ qga4KNUakMojyLXEOONQEU7StOQRePZX
 
 The secret `qga4KNUakMojyLXEOONQEU7StOQRePZX` is submitted to solve the lab.
 
+
+
+Root cause: Filename not sanitized; ../ in the filename writes the uploaded file outside the intended directory.
 </details>
 
 ---
@@ -578,6 +587,9 @@ bwhiasFen7Jrkyg95mIRTUGERSSPqLIE4
 
 The secret `bwhiasFen7Jrkyg95mIRTUGERSSPqLIE4` is submitted to solve the lab.
 
+
+
+Root cause: Extension blacklist bypassed via .htaccess mapping a non-blacklisted extension to the PHP handler.
 </details>
 
 ---
@@ -751,6 +763,9 @@ YWHKf8k6VLtGM7VGMz7ZxrkCLrBEgbwV
 
 The secret `YWHKf8k6VLtGM7VGMz7ZxrkCLrBEgbwV` is submitted to solve the lab.
 
+
+
+Root cause: Extension check bypassed via null byte truncation or double extension, allowing PHP execution despite image-only policy.
 </details>
 
 ---
@@ -1032,5 +1047,19 @@ kuahwkrmztrDXPQHJyPMDFWgmb3QG56G
 ```
 
 The secret `kuahwkrmztrDXPQHJyPMDFWgmb3QG56G` is submitted to solve the lab.
+
+
+
+Root cause: Image validation insufficient; a polyglot file passes the image check but contains executable PHP code.
+</details>
+
+---
+
+<details>
+<summary>7. Web shell upload via race condition</summary>
+
+**Screenshots:**
+
+*No screenshots available yet for this section, maybe next time*
 
 </details>

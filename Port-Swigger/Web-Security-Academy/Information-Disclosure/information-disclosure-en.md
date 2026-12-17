@@ -20,8 +20,6 @@ Prevention is hygiene, not a single switch: assume even harmless details matter,
 
 ---
 
----
-
 <details>
 <summary>1. Information disclosure through error messages</summary>
 
@@ -31,6 +29,8 @@ Prevention is hygiene, not a single switch: assume even harmless details matter,
 
 The error response returns a full Java `NumberFormatException` stack trace directly to the client. The trace names internal Java class paths and method names, and identifies the framework as **Apache Struts 2 2.3.31**. Verbose error reporting is enabled in production, leaking internal technology stack details instead of returning a generic error message.
 
+
+Root cause: Verbose error reporting enabled in production; full stack traces leaked directly to the client instead of a generic error message.
 </details>
 
 ---
@@ -53,6 +53,8 @@ The page source contains a commented-out debug link: `<!-- <a href=/cgi-bin/phpi
 
 The debug endpoint is accessible without authentication, returning internal server and session data to any visitor who knows the path.
 
+
+Root cause: Debug endpoint accessible without authentication; developer comments left in HTML source reveal the debug path.
 </details>
 
 ---
@@ -77,6 +79,8 @@ The `.bak` file is served directly by the web server and contains full Java sour
 - User: `postgres`
 - Password: `iwn7amzsdogvanj9vrngbhghm17vvj fn`
 
+
+Root cause: Backup files served directly by the web server; robots.txt reveals the backup directory containing source code with hardcoded credentials.
 </details>
 
 ---
@@ -102,7 +106,7 @@ The `.bak` file is served directly by the web server and contains full Java sour
 ![GET /admin with spoofed header returning 200](images/04-auth-bypass/04-admin-get-200-with-spoofed-header.png)
 ![Flow detail GET /admin 200](images/04-auth-bypass/04-flow-detail-admin-200.png)
 ![Admin panel showing wiener and carlos users](images/04-auth-bypass/04-admin-panel-users-list.png)
-![Admin panel before delete](images/04-auth-bypass/04-admin-panel-not-solved.png)
+![Admin panel before deletion](images/04-auth-bypass/04-admin-panel-before-deletion.png)
 ![DELETE /admin/delete?username=carlos returning 302](images/04-auth-bypass/04-delete-carlos-302.png)
 ![DELETE response detail location: /admin](images/04-auth-bypass/04-delete-carlos-location-redirect.png)
 ![File not found for /admin/delete](images/04-auth-bypass/04-delete-file-not-found.png)
@@ -113,6 +117,7 @@ The `/admin` endpoint returns `401 Unauthorized` with the message "Admin interfa
 
 A `DELETE` request to `/admin/delete?username=carlos` with the spoofed header returns `302` redirect (`location: /admin`), and the admin panel confirms "User deleted successfully!" with `carlos` removed from the user list.
 
+Root cause: TRACE method reflects request headers; IP-based access control spoofable via a client-controlled header.
 </details>
 
 ---
@@ -143,4 +148,5 @@ The `.git/` directory is accessible via the web root and can be downloaded recur
 
 Logging in as `administrator` with the recovered password grants access to the admin panel showing users `wiener` and `carlos`.
 
+Root cause: .git/ directory accessible via web root; sensitive data recoverable from the git object database even after removal from the working tree.
 </details>
