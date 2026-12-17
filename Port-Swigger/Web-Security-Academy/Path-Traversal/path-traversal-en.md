@@ -21,8 +21,6 @@ Prevention is hygiene, not a single switch: keep user input out of filesystem ca
 
 ---
 
----
-
 <details>
 <summary>1. File path traversal, simple case</summary>
 

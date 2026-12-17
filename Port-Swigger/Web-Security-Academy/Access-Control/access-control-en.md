@@ -16,8 +16,6 @@ Fix: the bouncer works server-side, on every request and every step, refusing by
 
 ---
 
----
-
 <details>
 <summary>1. Unprotected admin functionality</summary>
 

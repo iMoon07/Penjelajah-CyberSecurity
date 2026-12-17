@@ -12,8 +12,6 @@ Prevention means treating every authentication step as a security boundary: gene
 
 ---
 
----
-
 <details>
 <summary>1. Username enumeration via different responses</summary>
 

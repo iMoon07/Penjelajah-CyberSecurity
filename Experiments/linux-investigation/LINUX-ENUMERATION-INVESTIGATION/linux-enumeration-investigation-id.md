@@ -61,27 +61,20 @@ Karena itu, kita tidak bergantung pada satu sumber saja. Beberapa artefak perlu 
 
 # Flow Analysis
 
-```mermaid
-flowchart TD
-    A["Enumeration"]
-
-    A --> B["Execution"]
-    A --> C["History"]
-    A --> D["Timeline"]
-
-    B --> E["Correlation"]
-    C --> E
-    D --> E
-
-    E --> F["Activity Reconstruction"]
-
-    classDef source fill:#e8f1ff,stroke:#2563eb,color:#172554,stroke-width:2px
-    classDef analysis fill:#fff4e5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
-    classDef result fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:2px
-
-    class A,B,C,D source
-    class E analysis
-    class F result
+```
+Enumeration
+    |
+    +---> Execution
+    |
+    +---> History
+    |
+    +---> Timeline
+                |
+                v
+           Correlation
+                |
+                v
+       Activity Reconstruction
 ```
 
 ---
@@ -186,23 +179,9 @@ Command-command tersebut memberikan indikasi bahwa aktivitas pada server tidak b
 
 Terlihat beberapa pola aktivitas:
 
-```mermaid
-flowchart TD
-    A["Persistence"]
-    B["C2 / Reverse Shell"]
-    C["Network Configuration"]
-    D["Pivoting"]
-    E["Lateral Movement"]
-
-    A --> B --> C --> D --> E
-
-    classDef activity fill:#e8f1ff,stroke:#2563eb,color:#172554,stroke-width:2px
-    classDef network fill:#fff4e5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
-    classDef movement fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:2px
-
-    class A,B activity
-    class C,D network
-    class E movement
+```
+Persistence  -->  C2 / Reverse Shell  -->  Network Configuration  -->  Pivoting  -->  Lateral Movement
+   (ACTIVITY)        (ACTIVITY)              (NETWORK)              (NETWORK)          (MOVEMENT)
 ```
 
 Contohnya:
@@ -290,23 +269,9 @@ moon     pts/0   192.168.15.2
 
 Informasi tersebut dapat digunakan untuk membentuk hubungan waktu:
 
-```mermaid
-flowchart TD
-    A["Source Address"]
-    B["User"]
-    C["Login Time"]
-    D["Session"]
-    E["Activity Evidence"]
-
-    A --> B --> C --> D --> E
-
-    classDef source fill:#e8f1ff,stroke:#2563eb,color:#172554,stroke-width:2px
-    classDef session fill:#fff4e5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
-    classDef evidence fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:2px
-
-    class A,B source
-    class C,D session
-    class E evidence
+```
+Source Address  -->  User  -->  Login Time  -->  Session  -->  Activity Evidence
+    (SOURCE)         (SOURCE)      (SESSION)       (SESSION)       (EVIDENCE)
 ```
 
 Misalnya, jika history menunjukkan aktivitas tertentu pada sekitar `03:08`, session `moon` yang tercatat pada waktu tersebut dapat menjadi salah satu titik yang dibandingkan dengan evidence lainnya.
@@ -350,22 +315,9 @@ Terlihat bahwa user `moon` memiliki beberapa terminal aktif dan seluruh session 
 
 Informasi ini dapat digunakan untuk melihat:
 
-```mermaid
-flowchart TD
-    A["User"]
-    B["Terminal"]
-    C["Login Time"]
-    D["Source Address"]
-
-    A --> B --> C --> D
-
-    classDef user fill:#e8f1ff,stroke:#2563eb,color:#172554,stroke-width:2px
-    classDef session fill:#fff4e5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
-    classDef evidence fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:2px
-
-    class A,B user
-    class C session
-    class D evidence
+```
+User  -->  Terminal  -->  Login Time  -->  Source Address
+ (USER)     (SESSION)      (SESSION)       (EVIDENCE)
 ```
 
 Jika terdapat aktivitas mencurigakan pada waktu yang sama, session tersebut dapat dibandingkan dengan `history`, `last`, process, dan network connection.
@@ -380,26 +332,12 @@ Setelah melihat `history`, `last`, `who`, dan process information, kita mulai me
 
 Contohnya:
 
-```mermaid
-flowchart TD
-    A["03:08 - User moon Session Started"]
-
-    A --> B["pts/2"]
-    A --> C["pts/3"]
-
-    B --> D["Shell Activity"]
-    C --> D
-
-    D --> E["Commands in History"]
-    D --> F["Running Processes"]
-
-    classDef timestamp fill:#e8f1ff,stroke:#2563eb,color:#172554,stroke-width:2px
-    classDef session fill:#fff4e5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
-    classDef evidence fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:2px
-
-    class A timestamp
-    class B,C session
-    class D,E,F evidence
+```
+03:08 - User moon Session Started  -->  pts/2  -->  Shell Activity  -->  Commands in History
+        (TIMESTAMP)                       (SESSION)      (EVIDENCE)        (EVIDENCE)
+                                 |
+                                 +-->  pts/3  -->  Shell Activity  -->  Running Processes
+                                         (SESSION)      (EVIDENCE)        (EVIDENCE)
 ```
 
 Timeline tidak harus langsung lengkap.
@@ -410,18 +348,9 @@ Misalnya terdapat aktivitas pada `history` sekitar `03:08`, sementara `last` men
 
 Hal ini memberikan titik yang dapat diperiksa lebih lanjut.
 
-```mermaid
-flowchart TD
-    A["Login"]
-    B["Shell Activity"]
-    C["Process"]
-    D["Network / Log"]
-
-    A --> B --> C --> D
-
-    classDef stage fill:#e8f1ff,stroke:#2563eb,color:#172554,stroke-width:2px
-
-    class A,B,C,D stage
+```
+Login  -->  Shell Activity  -->  Process  -->  Network / Log
+ (STAGE)       (STAGE)            (STAGE)         (STAGE)
 ```
 
 Timeline membantu menjawab:
@@ -438,42 +367,8 @@ Kita menghubungkannya.
 
 Misalnya:
 
-```mermaid
-flowchart TD
-    A["last"]
-    B["moon @ 10.10.10.1"]
-
-    C["history"]
-    D["whoami"]
-    E["id"]
-    F["uname"]
-    G["ls"]
-
-    H["Process"]
-    I["Network / Log"]
-
-    A --> B
-    B --> C
-
-    C --> D
-    C --> E
-    C --> F
-    C --> G
-
-    D --> H
-    E --> H
-    F --> H
-    G --> H
-
-    H --> I
-
-    classDef login fill:#e8f1ff,stroke:#2563eb,color:#172554,stroke-width:2px
-    classDef history fill:#fff4e5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
-    classDef evidence fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:2px
-
-    class A,B login
-    class C,D,E,F,G history
-    class H,I evidence
+```
+last (LOGIN)      -->  moon @ 10.10.10.1 (LOGIN)  -->  history (HISTORY)  -->  whoami/id/uname/ls (HISTORY)  -->  Process (EVIDENCE)  -->  Network / Log (EVIDENCE)
 ```
 
 Dari hubungan tersebut kita dapat membentuk hipotesis:
@@ -576,27 +471,12 @@ Linux Enumeration Analysis bukan sekadar menjalankan command untuk melihat infor
 
 Dengan melihat process, history, login activity, dan timestamp, kita dapat memahami berbagai aktivitas yang terjadi setelah sistem berhasil diakses.
 
-```mermaid
-flowchart TD
-    A["Execution"]
-    B["History"]
-    C["Login Activity"]
-    D["Timeline"]
-
-    A --> E["Correlation"]
-    B --> E
-    C --> E
-    D --> E
-
-    E --> F["Activity Reconstruction"]
-
-    classDef artifact fill:#e8f1ff,stroke:#2563eb,color:#172554,stroke-width:2px
-    classDef analysis fill:#fff4e5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
-    classDef result fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:2px
-
-    class A,B,C,D artifact
-    class E analysis
-    class F result
+```
+Execution  -->  Correlation  -->  Activity Reconstruction
+History  -->  (ANALYSIS)          (RESULT)
+Login Activity  -->
+Timeline  -->
+   (ARTIFACT)
 ```
 
 Dari sini kita dapat berpindah dari sekadar **melihat output command** menjadi **memahami hubungan antar-aktivitas pada sistem**.
