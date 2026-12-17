@@ -206,7 +206,7 @@ Host: <lab-id>.web-security-academy.net
 Cookie: session=<wiener's session>
 ```
 
-The response contains `carlos`'s API key. Submit it to solve the lab.
+The response contains `carlos`'s API key — horizontal IDOR confirmed.
 
 
 
@@ -241,7 +241,7 @@ Host: <lab-id>.web-security-academy.net
 Cookie: session=<wiener's session>
 ```
 
-The response returns `carlos`'s account data including the API key. Submit it to solve the lab.
+The response returns `carlos`'s account data including the API key — unpredictable ID does not prevent IDOR.
 
 
 
@@ -272,7 +272,7 @@ Host: <lab-id>.web-security-academy.net
 Cookie: session=<wiener's session>
 ```
 
-The response body contains `carlos`'s API key in the redirect location or body. Submit it to solve the lab.
+The response body contains `carlos`'s API key in the redirect location or body — data leaked before access check runs.
 
 
 

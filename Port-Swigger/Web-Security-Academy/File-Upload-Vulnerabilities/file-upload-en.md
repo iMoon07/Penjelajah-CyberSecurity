@@ -106,7 +106,7 @@ Content-Length: 32
 FFOH6vezal1FjITrBTREj6zuRo4hYQ9)
 ```
 
-The secret `FFOH6vezal1FjITrBTREj6zuRo4hYQ9)` is submitted to solve the lab.
+The secret `FFOH6vezal1FjITrBTREj6zuRo4hYQ9)` — PHP web shell executed, arbitrary file read confirmed.
 
 
 
@@ -216,7 +216,7 @@ Content-Length: 32
 4QVSVDyOngjuvryuLYKDyzpv9akSi9yg
 ```
 
-The secret `4QVSVDyOngjuvryuLYKDyzpv9akSi9yg` is submitted to solve the lab.
+The secret `4QVSVDyOngjuvryuLYKDyzpv9akSi9yg` — Content-Type bypass confirmed, `.php` served as PHP.
 
 
 
@@ -395,7 +395,7 @@ Content-Length: 32
 qga4KNUakMojyLXEOONQEU7StOQRePZX
 ```
 
-The secret `qga4KNUakMojyLXEOONQEU7StOQRePZX` is submitted to solve the lab.
+The secret `qga4KNUakMojyLXEOONQEU7StOQRePZX` — path traversal in filename writes shell outside `avatars/`.
 
 
 
@@ -585,7 +585,7 @@ Content-Length: 32
 bwhiasFen7Jrkyg95mIRTUGERSSPqLIE4
 ```
 
-The secret `bwhiasFen7Jrkyg95mIRTUGERSSPqLIE4` is submitted to solve the lab.
+The secret `bwhiasFen7Jrkyg95mIRTUGERSSPqLIE4` — `.htaccess` maps `.133t` to PHP handler, blacklist bypassed.
 
 
 
@@ -761,7 +761,7 @@ Content-Length: 32
 YWHKf8k6VLtGM7VGMz7ZxrkCLrBEgbwV
 ```
 
-The secret `YWHKf8k6VLtGM7VGMz7ZxrkCLrBEgbwV` is submitted to solve the lab.
+The secret `YWHKf8k6VLtGM7VGMz7ZxrkCLrBEgbwV` — null byte `%00` truncates `.jpg`, file saved as `.php`.
 
 
 
@@ -1046,7 +1046,7 @@ Content-Length: 366115
 kuahwkrmztrDXPQHJyPMDFWgmb3QG56G
 ```
 
-The secret `kuahwkrmztrDXPQHJyPMDFWgmb3QG56G` is submitted to solve the lab.
+The secret `kuahwkrmztrDXPQHJyPMDFWgmb3QG56G` — polyglot JPEG+PHP passes image validation and executes PHP.
 
 
 
