@@ -5,7 +5,6 @@
 ﷽
 
 ## Concept
-## Concept
 
 SQL injection lets you interfere with database queries by injecting input that gets concatenated into SQL strings without parameterization. The database executes what you meant as data as if it were part of the command.
 
